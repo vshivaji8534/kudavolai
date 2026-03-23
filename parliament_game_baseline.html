@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuda-olai</title>
+<style>
+:root{
+  --bg:#0D0D0F;--bg2:#13131A;--bg3:#1A1A26;--bg4:#22223A;
+  --neon:#8B5CF6;--neon2:#22D3A0;--neon3:#F59E0B;--neon4:#F43F5E;
+  --neon-dim:rgba(139,92,246,0.15);--neon2-dim:rgba(34,211,160,0.12);
+  --text:#FFFFFF;--text2:#C8BFDF;--text3:#9B90B8;
+  --border:rgba(139,92,246,0.25);--border2:rgba(139,92,246,0.5);
+  --card:rgba(255,255,255,0.04);--card2:rgba(255,255,255,0.07);
+  --radius:12px;--radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app{max-width:700px;margin:0 auto;padding:1rem}
+h1{font-size:22px;font-weight:600}h2{font-size:18px;font-weight:600}h3{font-size:15px;font-weight:600}
+label{display:block;font-size:13px;font-weight:500;margin:10px 0 4px;color:var(--text2)}
+input,textarea,select{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;background:var(--bg3);color:var(--text);font-family:inherit;outline:none;transition:border .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--neon)}
+select option{background:var(--bg3)}
+textarea{resize:vertical;min-height:72px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--text);transition:all .2s}
+.btn:hover{background:var(--neon-dim);border-color:var(--neon)}
+.bp{background:var(--neon);color:#fff;border-color:var(--neon)}.bp:hover{background:#7C3AED;border-color:#7C3AED}
+.bd{background:#A32D2D;color:#fff;border-color:#A32D2D}.bd:hover{background:#791F1F}
+.bg{background:#0F6E56;color:#fff;border-color:#0F6E56}.bg:hover{background:#065F46}
+.bsm{padding:5px 12px;font-size:12px}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:1.25rem;margin-bottom:1rem;backdrop-filter:blur(4px)}
+.card-glow{box-shadow:0 0 20px rgba(139,92,246,0.1)}
+.sub{font-size:13px;color:var(--text2);margin-top:3px;margin-bottom:1rem}
+.msg{padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;margin-top:8px}
+.mi{background:rgba(34,211,160,0.1);color:var(--neon2);border:1px solid rgba(34,211,160,0.3)}
+.mw{background:rgba(245,158,11,0.1);color:var(--neon3);border:1px solid rgba(245,158,11,0.3)}
+.ms{background:rgba(34,211,160,0.15);color:#6EE7B7;border:1px solid rgba(34,211,160,0.4)}
+.me{background:rgba(244,63,94,0.1);color:#FDA4AF;border:1px solid rgba(244,63,94,0.3)}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.pp{background:rgba(139,92,246,0.2);color:#C4B5FD}
+.pg{background:rgba(34,211,160,0.2);color:#6EE7B7}
+.pa{background:rgba(245,158,11,0.2);color:#FCD34D}
+.pr{background:rgba(244,63,94,0.2);color:#FCA5A5}
+/* splash */
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;text-align:center;background:var(--bg)}
+.splash-title{font-size:52px;font-weight:800;letter-spacing:-2px;background:linear-gradient(135deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.splash-sub{font-size:16px;color:var(--text2);margin-top:6px;font-style:italic;letter-spacing:1px}
+.splash-tamil{font-size:13px;color:var(--text3);margin-top:4px}
+.splash-ver{font-size:11px;color:var(--text3);margin-top:2px}
+.splash-btns{display:flex;gap:16px;margin-top:3rem;flex-wrap:wrap;justify-content:center}
+.splash-btn{padding:18px 40px;border-radius:var(--radius);font-size:16px;font-weight:700;cursor:pointer;border:1px solid;transition:all .25s;min-width:160px}
+.splash-citizen{background:var(--neon-dim);border-color:var(--neon);color:var(--neon)}
+.splash-citizen:hover{background:var(--neon);color:#fff;box-shadow:0 0 24px rgba(139,92,246,0.5)}
+.splash-mgr{background:var(--neon2-dim);border-color:var(--neon2);color:var(--neon2)}
+.splash-mgr:hover{background:var(--neon2);color:#000;box-shadow:0 0 24px rgba(34,211,160,0.4)}
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0 .5rem;margin-bottom:.5rem;border-bottom:1px solid var(--border)}
+.app-brand .app-title{font-size:26px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.app-brand .app-sub{font-size:12px;color:var(--text2);font-style:italic}
+.app-brand .app-ver{font-size:10px;color:var(--text3)}
+/* nav */
+.nav{display:flex;gap:4px;margin-bottom:1.25rem;background:var(--bg2);border-radius:var(--radius);padding:5px;border:1px solid var(--border)}
+.nav button{flex:1;padding:9px 4px;border:none;background:transparent;border-radius:var(--radius-sm);font-size:13px;cursor:pointer;color:var(--text2);font-weight:600;transition:all .2s}
+.nav button.active{background:var(--neon-dim);color:var(--neon);border:1px solid var(--border2)}
+.nav button.power-tab{color:var(--neon3);text-shadow:0 0 8px var(--neon3)}
+.nav button.power-tab.active{background:rgba(245,158,11,0.15);color:var(--neon3);border:1px solid var(--neon3);box-shadow:0 0 10px rgba(245,158,11,0.35),inset 0 0 8px rgba(245,158,11,0.1)}
+/* mgr nav */
+.mgr-nav{display:flex;gap:4px;margin-bottom:1.25rem;background:rgba(139,92,246,0.1);border-radius:var(--radius);padding:5px;border:1px solid var(--border2)}
+.mgr-nav button{flex:1;padding:8px 2px;border:none;background:transparent;border-radius:var(--radius-sm);font-size:12px;cursor:pointer;color:var(--text2);font-weight:600;transition:all .2s}
+.mgr-nav button.active{background:var(--neon);color:#fff}
+.mgr-header{background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(34,211,160,0.1));border:1px solid var(--border2);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.mgr-header h2{font-size:16px;color:var(--neon)}
+.mgr-header p{font-size:12px;color:var(--text2);margin-top:2px}
+/* announcement */
+.ann-banner{border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:1rem;border-left:3px solid}
+.ann-info{background:rgba(34,211,160,0.08);border-color:var(--neon2);color:var(--neon2)}
+.ann-warn{background:rgba(245,158,11,0.08);border-color:var(--neon3);color:var(--neon3)}
+.ann-success{background:rgba(139,92,246,0.1);border-color:var(--neon);color:#C4B5FD}
+.ann-title{font-weight:700;font-size:13px}.ann-body{font-size:13px;margin-top:3px;opacity:.85}
+/* welcome banner */
+.welcome-banner{border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;text-align:center;border:1px solid var(--border2);background:linear-gradient(135deg,rgba(139,92,246,0.1),rgba(34,211,160,0.08))}
+.welcome-banner .inst-name{font-size:17px;font-weight:700;color:var(--neon);margin-bottom:4px}
+.welcome-banner .welcome-msg{font-size:13px;color:var(--text2);line-height:1.6}
+.welcome-banner .welcome-emoji{font-size:32px;margin-bottom:8px}
+/* poster/image display */
+.poster-stage{position:relative;width:100%;border-radius:var(--radius);overflow:hidden;margin-bottom:1rem;aspect-ratio:4/3;background:var(--bg3);border:1px solid var(--border)}
+.poster-stage img{width:100%;height:100%;object-fit:cover}
+.poster-overlay{position:absolute;bottom:0;left:0;right:0;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.poster-name{color:#fff;font-weight:700;font-size:16px}
+.poster-party{color:rgba(255,255,255,.7);font-size:12px;margin-top:2px}
+.poster-timer{position:absolute;top:10px;right:10px}
+.poster-timer-wrap{position:relative;width:38px;height:38px}
+.poster-timer-ring{transform:rotate(-90deg)}
+.poster-timer-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font-size:13px;font-weight:700}
+.poster-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.15)}
+.poster-progress-bar{height:100%;background:var(--neon);transition:width 1s linear}
+.poster-dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.poster-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);cursor:pointer;transition:all .2s}
+.poster-dot.active{background:var(--neon);box-shadow:0 0 6px var(--neon)}
+/* candidate card */
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.9rem;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:var(--bg3);border:2px solid var(--border)}
+.ci h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:1px}
+.ci .pty{font-size:12px;color:var(--text2);margin-bottom:4px}.ci .mf{font-size:12px;line-height:1.5;color:var(--text2)}
+/* vote slots */
+.vs{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;margin-bottom:7px;display:flex;align-items:center;gap:9px;cursor:grab;user-select:none;transition:all .2s}
+.vs:hover{border-color:var(--neon)}
+.vs.dragging{opacity:.4}.vs.dragover{border:1.5px solid var(--neon);background:var(--neon-dim)}
+.nwi-slot{border:1.5px dashed var(--neon4)}
+.rb{width:24px;height:24px;border-radius:50%;background:var(--neon);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nwi-slot .rb{background:var(--neon4)}
+/* approval */
+.appr-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:7px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:all .15s}
+.appr-card:hover{border-color:var(--neon2)}
+.appr-card.approved{background:rgba(34,211,160,0.08);border:1.5px solid var(--neon2)}
+.appr-card.nwi-appr{border-style:dashed}
+.appr-check{width:22px;height:22px;border-radius:4px;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;background:var(--bg4)}
+.appr-card.approved .appr-check{background:var(--neon2);border-color:var(--neon2);color:#000;font-weight:700}
+/* fptp */
+.fptp-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:7px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:all .15s}
+.fptp-card:hover{border-color:var(--neon)}
+.fptp-card.selected{background:var(--neon-dim);border:1.5px solid var(--neon)}
+.fptp-radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--bg4)}
+.fptp-card.selected .fptp-radio{background:var(--neon);border-color:var(--neon)}
+.fptp-dot{width:8px;height:8px;border-radius:50%;background:#fff}
+/* bars */
+.rc{background:var(--bg3);border-radius:var(--radius-sm);padding:11px;margin-bottom:9px;border:1px solid var(--border)}
+.rt{font-size:12px;font-weight:600;margin-bottom:7px;color:var(--text2)}
+.br{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.bl{width:110px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+.bt{flex:1;background:var(--bg4);border-radius:20px;height:17px;overflow:hidden;border:1px solid var(--border)}
+.bf{height:100%;border-radius:20px;transition:width .5s;background:var(--neon);display:flex;align-items:center;padding-left:5px;min-width:2px}
+.bf.nwi-b{background:var(--neon4)}.bf.elim-b{background:var(--text3)}.bf.appr-b{background:var(--neon2)}.bf.cond-b{background:var(--neon3)}
+.bc{font-size:10px;font-weight:700;color:#fff}.bpct{font-size:11px;color:var(--text2);min-width:34px;text-align:right}
+/* winner/reject */
+.wb{background:rgba(34,211,160,0.08);border:1px solid rgba(34,211,160,0.4);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-bottom:1rem}
+.wb h2{font-size:20px;font-weight:700;color:var(--neon2)}.wb p{font-size:13px;color:var(--text2);margin-top:3px}
+.xb{background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.3);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-bottom:1rem}
+.xb h2{font-size:20px;font-weight:700;color:var(--neon4)}.xb p{font-size:13px;color:var(--text2);margin-top:3px}
+.tb{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-bottom:1rem}
+.tb h2{font-size:20px;font-weight:700;color:var(--neon3)}.tb p{font-size:13px;color:var(--text2);margin-top:3px}
+/* stats */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:1rem}
+.sb{background:var(--bg3);border-radius:var(--radius-sm);padding:11px;text-align:center;border:1px solid var(--border)}
+.sb .n{font-size:22px;font-weight:700;color:var(--neon)}.sb .l{font-size:11px;color:var(--text2);margin-top:1px}
+/* timeline */
+.tl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.tl-item{flex:1;min-width:140px;background:var(--bg3);border-radius:var(--radius-sm);padding:10px 12px;border:1px solid var(--border)}
+.tl-label{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.tl-val{font-size:13px;font-weight:500;margin-top:3px;color:var(--neon3)}
+/* countdown */
+.countdown{background:rgba(139,92,246,0.1);border:1px solid var(--border2);border-radius:var(--radius);padding:1rem;text-align:center;margin-bottom:1rem}
+.countdown .cnum{font-size:28px;font-weight:700;color:var(--neon);margin-top:4px}
+/* pin */
+.pin-dots{display:flex;gap:10px;justify-content:center;margin:1rem 0}
+.pin-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--neon);background:transparent;transition:all .15s}
+.pin-dot.filled{background:var(--neon);box-shadow:0 0 8px var(--neon)}
+.pin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:220px;margin:0 auto}
+.pin-btn{padding:14px;border-radius:var(--radius-sm);font-size:18px;font-weight:600;border:1px solid var(--border);background:var(--bg3);cursor:pointer;color:var(--text);transition:all .2s}
+.pin-btn:hover{background:var(--neon-dim);border-color:var(--neon)}
+/* share */
+.share-box{background:var(--bg3);border-radius:var(--radius-sm);padding:11px;margin-top:10px;border:1px solid var(--border)}
+.share-row{display:flex;gap:7px;margin-top:7px}.share-row input{flex:1;font-size:12px}
+/* member card */
+.mc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 13px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mc .mn{font-size:13px;font-weight:600}.mc .mr{font-size:12px;color:var(--text2);margin-top:1px}
+/* civic */
+.civic-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:10px}
+.civic-card h3{color:var(--neon);margin-bottom:6px}
+.civic-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px}
+.civic-item .ci-title{font-size:14px;font-weight:600;color:var(--text)}
+.civic-item .ci-meta{font-size:12px;color:var(--text2);margin-top:3px}
+.civic-item .ci-progress{margin-top:8px}
+.sig-bar{background:var(--bg4);border-radius:20px;height:8px;overflow:hidden;margin-top:4px}
+.sig-fill{height:100%;border-radius:20px;background:var(--neon2);transition:width .5s}
+.ref-vote{display:flex;gap:8px;margin-top:8px}
+.ref-btn{flex:1;padding:10px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;cursor:pointer;border:1px solid;transition:all .2s;text-align:center}
+.ref-yes{background:rgba(34,211,160,0.1);border-color:var(--neon2);color:var(--neon2)}
+.ref-yes:hover,.ref-yes.voted{background:var(--neon2);color:#000}
+.ref-no{background:rgba(244,63,94,0.1);border-color:var(--neon4);color:var(--neon4)}
+.ref-no:hover,.ref-no.voted{background:var(--neon4);color:#fff}
+/* vsys */
+.vsys-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.vsys-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;cursor:pointer;transition:all .15s;background:var(--bg3)}
+.vsys-card:hover{border-color:var(--neon)}
+.vsys-card.selected{border:2px solid var(--neon);background:var(--neon-dim)}
+.vsys-card.selected .vsys-name{color:var(--neon)}
+.vsys-name{font-size:13px;font-weight:600;margin-bottom:3px;color:var(--text)}
+.vsys-desc{font-size:11px;color:var(--text2);line-height:1.4}
+/* enroll method */
+.enroll-method-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.em-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;cursor:pointer;background:var(--bg3);transition:all .15s;text-align:center}
+.em-card:hover{border-color:var(--neon)}
+.em-card.selected{border:2px solid var(--neon);background:var(--neon-dim)}
+.em-card .em-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px}
+.em-card .em-desc{font-size:10px;color:var(--text2);line-height:1.4}
+/* help */
+.help-tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.help-tab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);transition:all .15s}
+.help-tab:hover{border-color:var(--neon);color:var(--neon)}
+.help-tab.active{background:var(--neon);color:#fff;border-color:var(--neon)}
+.help-step{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin-bottom:10px}
+.mock-bar{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.mock-label{width:90px;font-size:12px;color:var(--text2)}
+.mock-track{flex:1;background:var(--bg4);border-radius:20px;height:16px;overflow:hidden}
+.mock-fill{height:100%;border-radius:20px;display:flex;align-items:center;padding-left:6px}
+.mock-cnt{font-size:10px;font-weight:700;color:#fff}
+.step-nav{display:flex;gap:8px;align-items:center;margin-top:12px}
+.step-badge{background:var(--bg3);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--text2);border:1px solid var(--border)}
+.catch-box{border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;line-height:1.6;margin-top:10px}
+/* sys badge */
+.sys-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;margin-left:4px}
+.sys-rcv{background:rgba(139,92,246,0.2);color:#C4B5FD}
+.sys-fptp{background:rgba(34,211,160,0.2);color:#6EE7B7}
+.sys-appr{background:rgba(245,158,11,0.2);color:#FCD34D}
+.sys-condorcet{background:rgba(244,63,94,0.2);color:#FCA5A5}
+/* matrix */
+.cond-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.cond-table th,.cond-table td{padding:6px 8px;border:1px solid var(--border);text-align:center;color:var(--text2)}
+.cond-table th{background:var(--bg3);font-weight:700;color:var(--text)}
+.cond-win{background:rgba(34,211,160,0.15);color:#6EE7B7;font-weight:700}
+.cond-lose{background:rgba(244,63,94,0.1);color:#FCA5A5}
+/* lang toggle */
+.lang-toggle{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;cursor:pointer;font-weight:600;transition:all .2s}
+.lang-toggle:hover{border-color:var(--neon3);color:var(--neon3)}
+/* el-row */
+.el-row{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:border .2s}
+.el-row:hover{border-color:var(--border2)}
+.el-row .en{font-weight:600;font-size:14px;color:var(--text)}
+.el-row .em{font-size:12px;color:var(--text2);margin-top:2px}
+.drag-hint{font-size:12px;color:var(--text2);text-align:center;margin-bottom:7px}
+.sep{border:none;border-top:1px solid var(--border);margin:1rem 0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid var(--neon);border-top-color:transparent;animation:spin .7s linear infinite;display:inline-block}
+@keyframes neon-pulse{0%,100%{box-shadow:0 0 10px var(--neon)}50%{box-shadow:0 0 24px var(--neon),0 0 40px rgba(139,92,246,0.3)}}
+.neon-glow{animation:neon-pulse 2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div style="text-align:center;padding:3rem;color:var(--text2)">Loading…</div></div>
+<script>
+const APP_VERSION='v2.0.0';
+const AVATARS=['🦁','🐯','🦊','🐺','🦅','🐉','🦋','🌟','🔥','💡','🎯','🚀','🌊','⚡','🌿'];
+const SHARED=true,PRIV=false;
+const VSYSTEMS={fptp:{id:'fptp',name:'FPTP',full:'First Past the Post',desc:'Pick one — most votes wins'},rcv:{id:'rcv',name:'RCV',full:'Ranked Choice Voting',desc:'Rank all — lowest eliminated each round'},approval:{id:'approval',name:'Approval',full:'Approval Voting',desc:'Approve as many as you like'},condorcet:{id:'condorcet',name:'Condorcet',full:'Condorcet Method',desc:'Rank all — head-to-head matchups'}};
+const NWI={id:'nwi',name:'Not worth it!',party:'Rejecting everyone — demand better.',avatar:'🔥',manifesto:'None of these candidates deserve your vote. Force a re-election.',isNwi:true};
+const ENROLL_METHODS={open:{id:'open',name:'Open',desc:'Anyone can enroll'},preapproved:{id:'preapproved',name:'Pre-approved',desc:'Only listed roll numbers'},queue:{id:'queue',name:'Queue',desc:'Manager approves'}};
+const CIVIC_THRESHOLD=0.1; // 10% of members needed
+
+// Language strings
+const LANG={
+  en:{
+    appSub:"Direct Democracy — Made Possible",appTamil:"குட-ஓலை",
+    citizen:"Citizen",manager:"Manager",
+    home:"Home",enroll:"Enroll",nominate:"Nominate",vote:"Vote",results:"Results",civic:"Civic",help:"Help",
+    joinInst:"Join an institution",enterCode:"Enter institution code",join:"Join",
+    recentElec:"Recent elections",
+    enrollIn:"Enroll in",rollNo:"Your roll number",yourName:"Your full name",enrollBtn:"Enroll",
+    nominateYourself:"Nominate yourself",displayName:"Display name",party:"Party / group name",manifesto:"Manifesto",posterLink:"Campaign poster image URL",posterHint:"Any direct image URL (optional)",submit:"Submit nomination",
+    castVote:"Cast your vote",submitVote:"Submit vote",
+    results:"Results",
+    civic:"Power Actions",initiative:"Initiative",recall:"Recall",referendum:"Referendum",
+    proposeInit:"Propose Initiative",proposeRecall:"Propose Recall",newRef:"New Referendum",
+    sign:"Sign",signed:"Signed",
+    voteYes:"Yes, I support",voteNo:"No, I oppose",
+    help:"Help",
+    logout:"Logout",back:"Back",
+    overview:"Overview",members:"Members",elections:"Elections",notify:"Notify",
+    createInst:"Create institution",instName:"Institution name",organiser:"Organiser name",pin:"4-digit manager PIN",createElec:"Create election",elecName:"Election name",votingSystem:"Voting system",
+    broadcast:"Broadcast",copy:"Copy",
+    approve:"Approve",reject:"Reject",remove:"Remove",manage:"Manage",
+    openVoting:"Open voting",closeVoting:"Close voting",reopen:"Re-open",
+    nomDeadline:"Nomination deadline",voteDeadline:"Voting deadline",
+    enrollMethod:"Enrollment method",preApprovedRolls:"Pre-approved roll numbers",saveList:"Save list",
+    liveResults:"Live results",candidatesSoFar:"Candidates so far",
+    noVotesYet:"No votes yet.",noCandidates:"No candidates yet.",noMembers:"No active members yet.",
+    verifyEnroll:"Verify your enrollment",mustBeEnrolled:"You must be an enrolled member",verify:"Verify",
+    alreadyVoted:"You have already cast your vote in this election.",
+    posterCarousel:"Campaign Posters",
+    pendingApproval:"Pending approval",activeMembers:"Active members",
+  },
+  ta:{
+    appSub:"நேரடி ஜனநாயகம் — சாத்தியமாக்கப்பட்டது",appTamil:"குட-ஓலை",
+    citizen:"குடிமகன்",manager:"நிர்வாகி",
+    home:"முகப்பு",enroll:"சேர்க்கை",nominate:"வேட்பு",vote:"வாக்கு",results:"முடிவு",    civic:"அதிகார நடவடிக்கைகள்",help:"உதவி",
+    joinInst:"நிறுவனத்தில் சேரவும்",enterCode:"நிறுவன குறியீடு உள்ளிடவும்",join:"சேரவும்",
+    recentElec:"சமீபத்திய தேர்தல்கள்",
+    enrollIn:"சேர்க்கை",rollNo:"உங்கள் சேர்க்கை எண்",yourName:"உங்கள் பெயர்",enrollBtn:"சேர்க்கையை பதிவு செய்யவும்",
+    nominateYourself:"உங்களை நியமியுங்கள்",displayName:"காட்சிப் பெயர்",party:"கட்சி / குழு பெயர்",manifesto:"தேர்தல் அறிக்கை",posterLink:"போஸ்டர் படத்தின் இணைப்பு",posterHint:"எந்த படத்தின் இணைப்பும் சரி (விரும்பினால்)",submit:"சமர்ப்பிக்கவும்",
+    castVote:"வாக்களியுங்கள்",submitVote:"வாக்கை சமர்ப்பிக்கவும்",
+    results:"தேர்தல் முடிவு",
+    civic:"குடிமை நடவடிக்கைகள்",initiative:"முன்முயற்சி",recall:"திரும்ப அழைப்பு",referendum:"வாக்கெடுப்பு",
+    proposeInit:"முன்முயற்சியை முன்மொழியவும்",proposeRecall:"திரும்ப அழைப்பை முன்மொழியவும்",newRef:"புதிய வாக்கெடுப்பு",
+    sign:"கையெழுத்திடவும்",signed:"கையெழுத்திட்டது ✓",
+    voteYes:"ஆம், ஆதரிக்கிறேன்",voteNo:"இல்லை, எதிர்க்கிறேன்",
+    help:"உதவி",
+    logout:"வெளியேறவும்",back:"திரும்பவும்",
+    overview:"கண்ணோட்டம்",members:"உறுப்பினர்கள்",elections:"தேர்தல்கள்",notify:"அறிவிப்பு",
+    createInst:"நிறுவனத்தை உருவாக்கவும்",instName:"நிறுவனத்தின் பெயர்",organiser:"ஏற்பாட்டாளர் பெயர்",pin:"4 இலக்க கடவுக்குறியீடு",createElec:"தேர்தலை உருவாக்கவும்",elecName:"தேர்தலின் பெயர்",votingSystem:"வாக்களிப்பு முறை",
+    broadcast:"அறிவிப்பு அனுப்பவும்",copy:"நகலெடுக்கவும்",
+    approve:"அனுமதிக்கவும்",reject:"நிராகரிக்கவும்",remove:"நீக்கவும்",manage:"நிர்வகிக்கவும்",
+    openVoting:"வாக்களிப்பை திறக்கவும்",closeVoting:"வாக்களிப்பை மூடவும்",reopen:"மீண்டும் திறக்கவும்",
+    nomDeadline:"வேட்பு கடைசி தேதி",voteDeadline:"வாக்களிப்பு கடைசி தேதி",
+    enrollMethod:"சேர்க்கை முறை",preApprovedRolls:"முன் அனுமதிக்கப்பட்ட எண்கள்",saveList:"பட்டியலை சேமிக்கவும்",
+    liveResults:"நேரடி முடிவுகள்",candidatesSoFar:"இதுவரையிலான வேட்பாளர்கள்",
+    noVotesYet:"இதுவரை வாக்குகள் இல்லை.",noCandidates:"இதுவரை வேட்பாளர்கள் இல்லை.",noMembers:"இதுவரை உறுப்பினர்கள் இல்லை.",
+    verifyEnroll:"உங்கள் சேர்க்கையை சரிபார்க்கவும்",mustBeEnrolled:"நீங்கள் உறுப்பினராக இருக்க வேண்டும்",verify:"சரிபார்க்கவும்",
+    alreadyVoted:"நீங்கள் இந்த தேர்தலில் ஏற்கனவே வாக்களித்துவிட்டீர்கள்!",
+    posterCarousel:"வேட்பாளர் போஸ்டர்கள்",
+    pendingApproval:"அனுமதி நிலுவையில் உள்ளது",activeMembers:"செயலில் உள்ள உறுப்பினர்கள்",
+  }
+};
+
+let S={
+  view:'splash',lang:'en',
+  studentTab:'home',mgrTab:'overview',
+  mgrAuthed:false,mgrPin:'',pinInput:'',
+  currentInstId:null,currentElecId:null,
+  currentMember:null,
+  selectedAvatar:0,approvedIds:new Set(),fptpSelected:null,
+  posterIdx:0,helpSystem:'fptp',helpStep:0,
+  knownInstIds:[],knownElecIds:[],
+};
+const T=()=>LANG[S.lang];
+
+/* ── storage ── */
+async function getInst(id){try{const r=await window.storage.get('inst:'+id,SHARED);return r?JSON.parse(r.value):null;}catch(e){return null;}}
+async function setInst(id,d){try{await window.storage.set('inst:'+id,JSON.stringify(d),SHARED);}catch(e){}}
+async function getElec(id){try{const r=await window.storage.get('elec:'+id,SHARED);return r?JSON.parse(r.value):null;}catch(e){return null;}}
+async function setElec(id,d){try{await window.storage.set('elec:'+id,JSON.stringify(d),SHARED);}catch(e){}}
+async function getMember(instId,rollNo){try{const r=await window.storage.get(`mbr:${instId}:${rollNo}`,SHARED);return r?JSON.parse(r.value):null;}catch(e){return null;}}
+async function setMember(instId,rollNo,d){try{await window.storage.set(`mbr:${instId}:${rollNo}`,JSON.stringify(d),SHARED);}catch(e){}}
+async function getCivic(instId){try{const r=await window.storage.get(`civic:${instId}`,SHARED);return r?JSON.parse(r.value):{initiatives:[],recalls:[],referendums:[]};}catch(e){return{initiatives:[],recalls:[],referendums:[]};}}
+async function setCivic(instId,d){try{await window.storage.set(`civic:${instId}`,JSON.stringify(d),SHARED);}catch(e){}}
+async function getMyInsts(){try{const r=await window.storage.get('my_insts',PRIV);return r?JSON.parse(r.value):[];}catch(e){return[];}}
+async function addMyInst(id){const ids=await getMyInsts();if(!ids.includes(id)){ids.push(id);try{await window.storage.set('my_insts',JSON.stringify(ids),PRIV);}catch(e){}}}
+async function getMyElecs(){try{const r=await window.storage.get('my_elecs',PRIV);return r?JSON.parse(r.value):[];}catch(e){return[];}}
+async function addMyElec(id){const ids=await getMyElecs();if(!ids.includes(id)){ids.push(id);try{await window.storage.set('my_elecs',JSON.stringify(ids),PRIV);}catch(e){}}}
+async function getMyProfile(){try{const r=await window.storage.get('my_profile',PRIV);return r?JSON.parse(r.value):null;}catch(e){return null;}}
+async function setMyProfile(d){try{await window.storage.set('my_profile',JSON.stringify(d),PRIV);}catch(e){}}
+
+function genId(n=6){return Math.random().toString(36).substr(2,n).toUpperCase();}
+function el(id){return document.getElementById(id);}
+function phaseLabel(p){if(p==='nominating')return`<span class="pill pp">${T().nominate}</span>`;if(p==='voting')return`<span class="pill pg">${T().vote}</span>`;if(p==='closed')return`<span class="pill pa">Closed</span>`;return'';}
+function phaseText(p){if(p==='nominating')return'Nominating';if(p==='voting')return'Voting';return'Closed';}
+function fmtDate(d){if(!d)return'TBD';return new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function nameOf(cid,cands){if(cid==='nwi')return'Not worth it!';const c=cands.find(x=>x.id===cid);return c?c.name.split(' ')[0]:cid;}
+function toggleLang(){S.lang=S.lang==='en'?'ta':'en';render();}
+
+/* ── welcome messages ── */
+function wBanner(emoji,title,msg){return`<div class="welcome-banner"><div class="welcome-emoji">${emoji}</div><div class="inst-name">${title}</div><div class="welcome-msg">${msg}</div></div>`;}
+function welcomeEnroll(inst){return wBanner('🏛️',inst.name,S.lang==='en'?`Welcome! Enter your roll number and name to join our community.`:`வணக்கம்! உங்கள் சேர்க்கை எண் மற்றும் பெயரை உள்ளிட்டு எங்கள் குழுவில் சேரவும்.`);}
+function welcomeNom(inst,member){return wBanner('🎖️',S.lang==='en'?`Hey ${member.name}!`:`வணக்கம், ${member.name}!`,S.lang==='en'?`${inst.name} is proud to have you step up as a candidate. Tell voters what you stand for.`:`${inst.name} உங்களை வேட்பாளராக வரவேற்கிறது. வாக்காளர்களிடம் உங்கள் திட்டங்களை தெரிவியுங்கள்.`);}
+function welcomeVote(inst,member){return wBanner('🗳️',S.lang==='en'?`Hey ${member.name}!`:`வணக்கம், ${member.name}!`,S.lang==='en'?`${inst.name} thanks you for exercising your democratic right. Your vote matters — make it count.`:`${inst.name} உங்கள் வாக்குரிமையை பயன்படுத்துவதற்கு நன்றி கூறுகிறது. உங்கள் வாக்கு மதிப்புமிக்கது.`);}
+function welcomePending(inst,member){return wBanner('⏳',S.lang==='en'?`Thanks, ${member.name}!`:`நன்றி, ${member.name}!`,S.lang==='en'?`Your enrollment request has been sent to ${inst.name}. You'll be able to participate once approved.`:`உங்கள் விண்ணப்பம் ${inst.name}-க்கு அனுப்பப்பட்டது. அனுமதி கிடைத்தவுடன் பங்கேற்கலாம்.`);}
+
+/* ── render ── */
+function render(){
+  const app=document.getElementById('app');
+  if(S.view==='splash'){app.innerHTML=renderSplash();return;}
+  if(S.view==='manager'){if(!S.mgrAuthed){app.innerHTML=renderMgrAuth();return;}app.innerHTML=renderMgrShell();}
+  else app.innerHTML=renderStudentShell();
+  postRender();
+}
+
+async function postRender(){
+  clearPosterTimer();
+  if(el('async-tab')){
+    const t=el('async-tab');
+    if(S.studentTab==='home')t.innerHTML=await renderHomeAsync();
+    else if(S.studentTab==='enroll')t.innerHTML=await renderEnrollAsync();
+    else if(S.studentTab==='nominate')t.innerHTML=await renderNominateAsync();
+    else if(S.studentTab==='vote'){t.innerHTML=await renderVoteAsync();if(el('poster-countdown'))startPosterTimer(15);}
+    else if(S.studentTab==='results')t.innerHTML=await renderResultsAsync();
+    else if(S.studentTab==='civic')t.innerHTML=await renderCivicAsync();
+    else if(S.studentTab==='help')t.innerHTML=renderHelp();
+  }
+  if(el('mgr-tab-content'))loadMgrTab();
+}
+
+/* ── SPLASH ── */
+function renderSplash(){
+  return`<div class="splash">
+    <div class="splash-title neon-glow" style="padding:10px 20px;border-radius:16px">Kuda-olai</div>
+    <div class="splash-sub">${T().appSub}</div>
+    <div class="splash-tamil">${T().appTamil}</div>
+    <div class="splash-ver">${APP_VERSION}</div>
+    <div class="splash-btns">
+      <button class="splash-btn splash-citizen" onclick="enterCitizen()">
+        <div style="font-size:32px;margin-bottom:8px">🗳️</div>
+        <div>${T().citizen}</div>
+        <div style="font-size:12px;margin-top:4px;opacity:.7">${S.lang==='en'?'Enroll, Nominate, Vote':'சேர்க்கை, வேட்பு, வாக்கு'}</div>
+      </button>
+      <button class="splash-btn splash-mgr" onclick="S.view='manager';S.mgrAuthed=false;S.pinInput='';render()">
+        <div style="font-size:32px;margin-bottom:8px">🏛️</div>
+        <div>${T().manager}</div>
+        <div style="font-size:12px;margin-top:4px;opacity:.7">${S.lang==='en'?'Manage elections':'தேர்தல்களை நிர்வகிக்கவும்'}</div>
+      </button>
+    </div>
+    <button class="lang-toggle" style="margin-top:2rem" onclick="toggleLang()">${S.lang==='en'?'தமிழ்':'English'}</button>
+  </div>`;
+}
+
+async function enterCitizen(){
+  S.view='citizen';
+  const profile=await getMyProfile();
+  if(profile){S.currentInstId=profile.instId;}
+  S.knownElecIds=await getMyElecs();
+  render();
+}
+
+/* ── STUDENT SHELL ── */
+function renderStudentShell(){
+  const t=T();
+  const tabs=['home','enroll','nominate','vote','results','civic','help'];
+  const labels=[t.home,t.enroll,t.nominate,t.vote,t.results,t.civic,t.help];
+  return`<div class="topbar">
+    <div class="app-brand">
+      <div class="app-title">Kuda-olai</div>
+      <div class="app-sub">${t.appSub}</div>
+      <div class="app-ver">${APP_VERSION}</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="lang-toggle" onclick="toggleLang()">${S.lang==='en'?'தமிழ்':'EN'}</button>
+      <button class="btn bsm" onclick="S.view='splash';render()">← ${t.back}</button>
+    </div>
+  </div>
+  <div class="nav">${tabs.map((tab,i)=>`<button class="${S.studentTab===tab?'active':''} ${tab==='civic'?'power-tab':''}" onclick="setTab('${tab}')">${labels[i]}</button>`).join('')}</div>
+  <div id="async-tab"><div style="padding:1rem;color:var(--text2)">Loading…</div></div>`;
+}
+function setTab(t){S.studentTab=t;S.approvedIds=new Set();S.fptpSelected=null;render();}
+
+/* ── HOME ── */
+async function renderHomeAsync(){
+  const t=T();const profile=await getMyProfile();
+  let html='';
+  if(profile){
+    const inst=await getInst(profile.instId);const member=await getMember(profile.instId,profile.rollNo);
+    if(inst&&member)html+=wBanner('👋',S.lang==='en'?`Welcome back, ${member.name}!`:`Wapas vanthuta ${member.name}!`,`${inst.name} · Roll: ${member.rollNo} · ${member.status==='active'?'<span style="color:var(--neon2);font-weight:700">Enrolled ✓</span>':'<span style="color:var(--neon3)">Pending</span>'}`);
+  }
+  html+=`<div class="card"><h2>${t.joinInst}</h2><p class="sub">${t.enterCode}</p>
+    <div style="display:flex;gap:8px"><input id="inst-code-input" placeholder="e.g. PSG123" style="text-transform:uppercase;letter-spacing:2px"/><button class="btn bp" onclick="lookupInst()">${t.join}</button></div>
+    <div id="inst-lookup-result"></div></div>`;
+  const elecIds=await getMyElecs();
+  if(elecIds.length>0){
+    html+=`<div class="card"><h2>${t.recentElec}</h2>`;
+    for(const eid of elecIds){
+      const e=await getElec(eid);if(!e)continue;
+      const inst=await getInst(e.instId);const sys=VSYSTEMS[e.votingSystem||'rcv'];
+      html+=`<div class="el-row"><div><div class="en">${e.name}<span class="sys-badge sys-${sys.id}">${sys.name}</span></div>
+        <div class="em">${inst?inst.name:''} · ${(e.candidates||[]).length} candidates</div>
+        <div style="margin-top:4px">${phaseLabel(e.phase)}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${e.phase==='nominating'?`<button class="btn bsm" onclick="selectElec('${eid}','nominate')">${t.nominate}</button>`:''}
+          ${e.phase==='voting'?`<button class="btn bsm bp" onclick="selectElec('${eid}','vote')">${t.vote}</button>`:''}
+          <button class="btn bsm" onclick="selectElec('${eid}','results')">${t.results}</button>
+        </div></div>`;
+    }
+    html+=`</div>`;
+  }
+  return html;
+}
+
+async function lookupInst(){
+  const code=el('inst-code-input').value.trim().toUpperCase();
+  const res=el('inst-lookup-result');
+  res.innerHTML=`<div style="margin-top:8px;display:flex;align-items:center;gap:8px"><div class="spinner"></div><span style="font-size:13px;color:var(--text2)">Looking up…</span></div>`;
+  const inst=await getInst(code);
+  if(!inst){res.innerHTML=`<div class="msg me">Institution not found.</div>`;return;}
+  S.currentInstId=code;await addMyInst(code);
+  res.innerHTML=welcomeEnroll(inst)+`<div class="msg ms">Found! Go to Enroll tab.</div>`;
+  S.studentTab='enroll';setTimeout(()=>render(),1200);
+}
+
+/* ── ENROLL ── */
+async function renderEnrollAsync(){
+  const t=T();
+  if(!S.currentInstId){const profile=await getMyProfile();if(profile)S.currentInstId=profile.instId;else return`<div class="card"><div class="msg mi">Enter institution code on Home tab.</div></div>`;}
+  const inst=await getInst(S.currentInstId);if(!inst)return`<div class="card"><div class="msg me">Institution not found.</div></div>`;
+  const profile=await getMyProfile();
+  if(profile&&profile.instId===S.currentInstId){
+    const member=await getMember(S.currentInstId,profile.rollNo);
+    if(member){
+      if(member.status==='active')return welcomeEnroll(inst)+`<div class="card"><div class="msg ms">You are enrolled as <strong>${member.name}</strong> (Roll: ${member.rollNo}).</div></div>`;
+      return welcomePending(inst,member)+`<div class="card"><div class="msg mw">Enrollment pending manager approval.</div></div>`;
+    }
+  }
+  return welcomeEnroll(inst)+`<div class="card"><h2>${t.enrollIn} ${inst.name}</h2>
+    <p class="sub">${ENROLL_METHODS[inst.enrollMethod||'open'].name}</p>
+    <label>${t.rollNo}</label><input id="enroll-roll" placeholder="2024CS101"/>
+    <label>${t.yourName}</label><input id="enroll-name" placeholder="Arjun Mehta"/>
+    <div style="margin-top:1rem"><button class="btn bp" onclick="submitEnroll('${S.currentInstId}')">${t.enrollBtn}</button></div>
+    <div id="enroll-msg"></div></div>`;
+}
+
+async function submitEnroll(instId){
+  const inst=await getInst(instId);const t=T();
+  const rollNo=el('enroll-roll').value.trim().toUpperCase();const name=el('enroll-name').value.trim();const msg=el('enroll-msg');
+  if(!rollNo||!name){msg.innerHTML=`<div class="msg me">Fill in all fields.</div>`;return;}
+  const method=inst.enrollMethod||'open';
+  const existing=await getMember(instId,rollNo);if(existing){msg.innerHTML=`<div class="msg me">Roll ${rollNo} already enrolled.</div>`;return;}
+  if(method==='preapproved'){const ok=inst.approvedRolls||[];if(!ok.includes(rollNo)){msg.innerHTML=`<div class="msg me">Roll ${rollNo} not on approved list.</div>`;return;}}
+  const status=method==='queue'?'pending':'active';
+  const member={rollNo,name,status,instId,votedIn:[],enrolledAt:Date.now()};
+  await setMember(instId,rollNo,member);await setMyProfile({instId,rollNo});S.currentMember=member;
+  inst.memberRolls=inst.memberRolls||[];if(!inst.memberRolls.includes(rollNo))inst.memberRolls.push(rollNo);
+  await setInst(instId,inst);
+  msg.innerHTML=status==='pending'?welcomePending(inst,member):`<div class="welcome-banner"><div class="welcome-emoji">🎉</div><div class="inst-name">${S.lang==='en'?`You're in, ${name}!`:`Serndutte ${name}!`}</div><div class="welcome-msg">${inst.name}</div></div>`;
+  if(status==='active')setTimeout(()=>render(),1500);
+}
+
+/* ── NOMINATE ── */
+async function renderNominateAsync(){
+  const t=T();
+  if(!S.currentElecId)return`<div class="card"><div class="msg mi">Select an election from Home first.</div></div>`;
+  const e=await getElec(S.currentElecId);if(!e)return`<div class="card"><div class="msg me">Election not found.</div></div>`;
+  const inst=await getInst(e.instId);if(!inst)return`<div class="card"><div class="msg me">Institution not found.</div></div>`;
+  if(e.phase!=='nominating')return`<div class="card"><h2>${e.name}</h2><div class="msg mw">${S.lang==='en'?'Nominations are closed.':'Nimitthi mudinjuchu.'}</div></div>`;
+  const sys=VSYSTEMS[e.votingSystem||'rcv'];
+  let ann='',tl='';
+  if(e.announcements&&e.announcements.length>0){const a=e.announcements[e.announcements.length-1];ann=`<div class="ann-banner ann-${a.type||'info'}"><div class="ann-title">${a.title}</div><div class="ann-body">${a.body}</div></div>`;}
+  if(e.nomDeadline||e.voteDeadline){tl=`<div class="tl">`;if(e.nomDeadline)tl+=`<div class="tl-item"><div class="tl-label">${t.nomDeadline}</div><div class="tl-val">${fmtDate(e.nomDeadline)}</div></div>`;if(e.voteDeadline)tl+=`<div class="tl-item"><div class="tl-label">${t.voteDeadline}</div><div class="tl-val">${fmtDate(e.voteDeadline)}</div></div>`;tl+=`</div>`;}
+  const profile=await getMyProfile();
+  if(profile&&profile.instId===e.instId){
+    const member=await getMember(e.instId,profile.rollNo);
+    if(member&&member.status==='active'){
+      const already=e.candidates&&e.candidates.find(c=>c.rollNo===profile.rollNo);
+      if(already)return ann+tl+welcomeNom(inst,member)+`<div class="card"><div class="msg ms">${S.lang==='en'?`Already nominated as ${already.name}.`:`Nimiththi poottaiya ${already.name} a.`}</div></div>`;
+      const selAv=S.selectedAvatar||0;
+      let html=ann+tl+welcomeNom(inst,member)+`<div class="card">
+        <h2>${t.nominateYourself}</h2><p class="sub">${e.name} · <span class="sys-badge sys-${sys.id}">${sys.full}</span></p>
+        <label>${t.displayName}</label><input id="cn" value="${member.name}"/>
+        <label>${t.party}</label><input id="cp" placeholder="Future Forward Party"/>
+        <label>${S.lang==='en'?'Choose avatar':'Unna avatar eduththuko'}</label>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px">`;
+      AVATARS.forEach((a,i)=>html+=`<button onclick="pickAv(${i})" id="av-${i}" style="font-size:22px;width:42px;height:42px;border-radius:50%;border:2px solid ${i===selAv?'var(--neon)':'var(--border)'};background:${i===selAv?'var(--neon-dim)':'var(--bg3)'};cursor:pointer;transition:all .2s">${a}</button>`);
+      html+=`</div><input type="hidden" id="cav" value="${selAv}"/>
+        <label>${t.manifesto}</label><textarea id="cm" placeholder="${S.lang==='en'?'Tell voters what you stand for!':'Voters kitta sollu enna panikka pore nu!'}"></textarea>
+        <label>${t.posterLink} <span style="color:var(--text3);font-weight:400">(${t.posterHint})</span></label>
+        <input id="cposter" placeholder="https://i.imgur.com/yourposter.jpg"/>
+        <div style="margin-top:1rem"><button class="btn bp" onclick="registerCand()">${t.submit}</button></div>
+        <div id="nmsg"></div></div>`;
+      if(e.candidates&&e.candidates.length>0){html+=`<div class="card"><h2>${t.candidatesSoFar}</h2>`;e.candidates.forEach(c=>html+=candCard(c));html+=`</div>`;}
+      return html;
+    }
+  }
+  return ann+tl+`<div class="card"><h2>${t.verifyEnroll}</h2><p class="sub">${t.mustBeEnrolled} ${inst.name}</p>
+    <label>${t.rollNo}</label><input id="nom-roll" placeholder="2024CS101" style="text-transform:uppercase"/>
+    <button class="btn bp" style="margin-top:10px" onclick="verifyNomRoll('${e.instId}','${S.currentElecId}')">${t.verify}</button>
+    <div id="nom-verify-msg"></div></div>`;
+}
+
+async function verifyNomRoll(instId,elecId){
+  const rollNo=el('nom-roll').value.trim().toUpperCase();const msg=el('nom-verify-msg');
+  const member=await getMember(instId,rollNo);
+  if(!member||member.status!=='active'){msg.innerHTML=`<div class="msg me">Not found or not approved.</div>`;return;}
+  await setMyProfile({instId,rollNo});S.currentMember=member;render();
+}
+
+/* ── VOTE ── */
+async function renderVoteAsync(){
+  const t=T();
+  if(!S.currentElecId)return`<div class="card"><div class="msg mi">Select an election from Home first.</div></div>`;
+  const e=await getElec(S.currentElecId);if(!e)return`<div class="card"><div class="msg me">Election not found.</div></div>`;
+  const inst=await getInst(e.instId);if(!inst)return`<div class="card"><div class="msg me">Institution not found.</div></div>`;
+  const sys=VSYSTEMS[e.votingSystem||'rcv'];
+  let ann='',tl='';
+  if(e.announcements&&e.announcements.length>0){const a=e.announcements[e.announcements.length-1];ann=`<div class="ann-banner ann-${a.type||'info'}"><div class="ann-title">${a.title}</div><div class="ann-body">${a.body}</div></div>`;}
+  if(e.nomDeadline||e.voteDeadline){tl=`<div class="tl">`;if(e.nomDeadline)tl+=`<div class="tl-item"><div class="tl-label">${t.nomDeadline}</div><div class="tl-val">${fmtDate(e.nomDeadline)}</div></div>`;if(e.voteDeadline)tl+=`<div class="tl-item"><div class="tl-label">${t.voteDeadline}</div><div class="tl-val">${fmtDate(e.voteDeadline)}</div></div>`;tl+=`</div>`;}
+  if(e.phase==='nominating')return ann+`<div class="card"><h2>${e.name}</h2><div class="msg mw">${S.lang==='en'?'Voting has not opened yet.':'Vaaku aarambhikkalai.'}</div></div>`;
+  if(e.phase==='closed')return ann+`<div class="card"><h2>${e.name}</h2><div class="msg mw">${S.lang==='en'?'Voting is closed.':'Vaaku mudinjuchu.'}</div></div>`;
+  const profile=await getMyProfile();let member=null;
+  if(profile&&profile.instId===e.instId)member=await getMember(e.instId,profile.rollNo);
+  if(!member||member.status!=='active'){
+    return ann+tl+`<div class="card"><h2>${t.verifyEnroll}</h2><p class="sub">${t.mustBeEnrolled} ${inst.name}</p>
+      <label>${t.rollNo}</label><input id="vote-roll" placeholder="2024CS101" style="text-transform:uppercase"/>
+      <button class="btn bp" style="margin-top:10px" onclick="verifyVoteRoll('${e.instId}','${S.currentElecId}')">${t.verify}</button>
+      <div id="vote-verify-msg"></div></div>`;
+  }
+  if(member.votedIn&&member.votedIn.includes(S.currentElecId))return ann+tl+welcomeVote(inst,member)+`<div class="card"><div class="msg ms">${t.alreadyVoted}</div></div>`;
+
+  const cands=e.candidates||[];
+  const postersWithCands=cands.filter(c=>c.posterUrl);
+  let posterHtml='';
+  if(postersWithCands.length>0){
+    const c=postersWithCands[S.posterIdx%postersWithCands.length];
+    const circ=2*Math.PI*16;
+    posterHtml=`<div class="card" style="padding:.75rem">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">${t.posterCarousel}</div>
+      <div class="poster-stage">
+        <img src="${c.posterUrl}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" style="display:block"/>
+        <div style="display:none;align-items:center;justify-content:center;height:100%;color:var(--text3);font-size:13px">Image unavailable</div>
+        <div class="poster-timer"><div class="poster-timer-wrap">
+          <svg width="38" height="38" class="poster-timer-ring"><circle cx="19" cy="19" r="16" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="3"/><circle id="poster-ring" cx="19" cy="19" r="16" fill="none" stroke="var(--neon)" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/></svg>
+          <div class="poster-timer-num" id="poster-countdown">15</div>
+        </div></div>
+        <div class="poster-overlay"><div class="poster-name">${c.avatar} ${c.name}</div><div class="poster-party">${c.party}</div></div>
+        <div class="poster-progress"><div class="poster-progress-bar" id="poster-pbar" style="width:0%"></div></div>
+      </div>
+      <div class="poster-dots">`;
+    postersWithCands.forEach((_,i)=>posterHtml+=`<div class="poster-dot${i===S.posterIdx%postersWithCands.length?' active':''}" onclick="setPoster(${i})"></div>`);
+    posterHtml+=`</div><div style="display:flex;justify-content:center;gap:8px">
+      <button class="btn bsm" onclick="prevPoster(${postersWithCands.length})">← Prev</button>
+      <button class="btn bsm" onclick="nextPoster(${postersWithCands.length})">Next →</button>
+    </div></div>`;
+  }
+
+  let ballotHtml='';
+  if(sys.id==='fptp')ballotHtml=renderFPTPBallot(cands);
+  else if(sys.id==='approval')ballotHtml=renderApprovalBallot(cands);
+  else ballotHtml=renderRankBallot(cands);
+
+  return ann+tl+welcomeVote(inst,member)+posterHtml+`<div class="card">
+    <h2>${t.castVote}</h2><p class="sub">${e.name} · <span class="sys-badge sys-${sys.id}">${sys.full}</span></p>
+    ${ballotHtml}
+    <div style="margin-top:1rem"><button class="btn bp" onclick="submitVote()">${t.submitVote}</button></div>
+    <div id="vmsg"></div></div>`;
+}
+
+async function verifyVoteRoll(instId,elecId){
+  const rollNo=el('vote-roll').value.trim().toUpperCase();const msg=el('vote-verify-msg');
+  const member=await getMember(instId,rollNo);
+  if(!member||member.status!=='active'){msg.innerHTML=`<div class="msg me">Not found or not approved.</div>`;return;}
+  await setMyProfile({instId,rollNo});S.currentMember=member;render();
+}
+
+function renderFPTPBallot(cands){
+  let h=`<div class="msg mi" style="margin-bottom:10px">${S.lang==='en'?'Select ONE candidate.':'Oru nimitthi mattum select pannu.'}</div>`;
+  [...cands,NWI].forEach(c=>{const sel=S.fptpSelected===c.id;h+=`<div class="fptp-card${sel?' selected':''}${c.isNwi?' nwi-slot':''}" onclick="fptpPick('${c.id}')"><div class="fptp-radio">${sel?`<div class="fptp-dot"></div>`:''}</div><div style="font-size:20px">${c.avatar}</div><div style="flex:1"><div style="font-weight:600;font-size:13px;color:var(--text)">${c.name}</div><div style="font-size:11px;color:var(--text2)">${c.party}</div></div></div>`;});
+  return h;
+}
+function fptpPick(id){S.fptpSelected=id;renderVoteAsync().then(h=>{const t=el('async-tab');if(t){t.innerHTML=h;if(el('poster-countdown'))startPosterTimer(15);}});}
+
+function renderApprovalBallot(cands){
+  let h=`<div class="msg mi" style="margin-bottom:10px">${S.lang==='en'?'Tick everyone you approve of.':'Pidikkaravanga ellara um tick pannu.'}</div>`;
+  [...cands,NWI].forEach(c=>{const appr=S.approvedIds.has(c.id);h+=`<div class="appr-card${appr?' approved':''}${c.isNwi?' nwi-appr':''}" onclick="toggleApproval('${c.id}')"><div class="appr-check">${appr?'✓':''}</div><div style="font-size:20px">${c.avatar}</div><div style="flex:1"><div style="font-weight:600;font-size:13px;color:var(--text)">${c.name}</div><div style="font-size:11px;color:var(--text2)">${c.party}</div><div style="font-size:12px;margin-top:2px;color:var(--text2)">${c.manifesto}</div></div></div>`;});
+  return h;
+}
+function toggleApproval(id){if(S.approvedIds.has(id))S.approvedIds.delete(id);else S.approvedIds.add(id);renderVoteAsync().then(h=>{const t=el('async-tab');if(t){t.innerHTML=h;if(el('poster-countdown'))startPosterTimer(15);}});}
+
+function renderRankBallot(cands){
+  const all=[...cands,NWI];const saved=sessionStorage.getItem('vo_'+S.currentElecId);
+  const order=saved?JSON.parse(saved):all.map(c=>c.id);
+  let h=`<div class="msg mi" style="margin-bottom:10px">${S.lang==='en'?'Drag to rank — #1 is your top choice.':'Drag panni vari vari podu — #1 unnoda favourite.'}</div>
+    <div class="drag-hint">${S.lang==='en'?'Drag to reorder':'Drag panni order maathu'}</div><div id="vlist">`;
+  order.forEach((cid,idx)=>{const c=all.find(x=>x.id===cid);if(!c)return;h+=`<div class="vs${c.isNwi?' nwi-slot':''}" draggable="true" data-id="${c.id}" ondragstart="ds(event)" ondragover="dov(event)" ondrop="dp(event)" ondragleave="dl(event)"><div class="rb">${idx+1}</div><div style="font-size:20px">${c.avatar}</div><div style="flex:1"><div style="font-weight:600;font-size:13px;color:var(--text)">${c.name}</div><div style="font-size:11px;color:var(--text2)">${c.party}</div><div style="font-size:12px;margin-top:2px;color:var(--text2)">${c.manifesto}</div></div><div style="color:var(--text3);font-size:16px">↕</div></div>`;});
+  return h+`</div>`;
+}
+
+/* ── RESULTS ── */
+async function renderResultsAsync(){
+  const t=T();
+  if(!S.currentElecId)return`<div class="card"><div class="msg mi">Select an election from Home first.</div></div>`;
+  const e=await getElec(S.currentElecId);if(!e)return`<div class="card"><div class="msg me">Election not found.</div></div>`;
+  const votes=e.votes||[];const cands=e.candidates||[];const sys=VSYSTEMS[e.votingSystem||'rcv'];
+  let ann='';
+  if(e.announcements&&e.announcements.length>0){const a=e.announcements[e.announcements.length-1];ann=`<div class="ann-banner ann-${a.type||'info'}"><div class="ann-title">${a.title}</div><div class="ann-body">${a.body}</div></div>`;}
+  if(e.phase==='voting'){
+    if(e.voteDeadline&&new Date(e.voteDeadline).getTime()>Date.now()){
+      const diff=new Date(e.voteDeadline).getTime()-Date.now();
+      const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+      return ann+`<div class="countdown"><div style="font-size:13px;font-weight:600;color:var(--text2)">${S.lang==='en'?'Results locked until voting closes':'Muppu lock aayirukkku'}</div><div class="cnum">${h}h ${m}m ${s}s</div><div style="font-size:12px;margin-top:4px;color:var(--text2)">${fmtDate(e.voteDeadline)}</div></div><div class="card"><div style="text-align:center;padding:1rem;color:var(--text2)">${votes.length} ${S.lang==='en'?'votes cast':'vaaku potanga'}.</div></div>`;
+    }else if(!e.voteDeadline){
+      return ann+`<div class="countdown"><div style="font-size:13px;font-weight:600;color:var(--text2)">${S.lang==='en'?'Voting in progress':'Vaaku nadakkudhu'}</div><div class="cnum" style="font-size:20px;margin-top:8px">${S.lang==='en'?'Results locked':'Muppu lock'}</div><div style="font-size:12px;margin-top:6px;color:var(--text2)">${S.lang==='en'?'Manager will close voting to reveal.':'Manager mudichu kaatuvanga.'}</div></div><div class="card"><div style="text-align:center;padding:1rem;color:var(--text2)">${votes.length} ${S.lang==='en'?'votes':'vaaku'}.</div></div>`;
+    }
+  }
+  if(e.phase==='nominating')return ann+`<div class="card"><h2>${e.name}</h2><div class="msg mw">${S.lang==='en'?'Voting hasn\'t started.':'Vaaku aarambhikkalai.'}</div></div>`;
+  let html=ann+`<div class="card"><h2>${e.name}</h2><p class="sub">${phaseLabel(e.phase)} · <span class="sys-badge sys-${sys.id}">${sys.full}</span></p>
+    <div class="sg"><div class="sb"><div class="n">${cands.length}</div><div class="l">Candidates</div></div><div class="sb"><div class="n">${votes.length}</div><div class="l">${S.lang==='en'?'Votes':'Vaaku'}</div></div><div class="sb"><div class="n">${e.phase==='closed'?'Final':'Live'}</div><div class="l">Status</div></div></div></div>`;
+  if(!votes.length)return html+`<div class="card"><div style="text-align:center;padding:1.5rem;color:var(--text2)">${t.noVotesYet}</div></div>`;
+  if(sys.id==='fptp')html+=renderFPTPRes(votes,cands);
+  else if(sys.id==='approval')html+=renderApprovalRes(votes,cands);
+  else if(sys.id==='rcv')html+=renderRCVRes(votes,cands);
+  else if(sys.id==='condorcet')html+=renderCondorcetRes(votes,cands);
+  html+=`<div class="card"><h2>All candidates</h2>`;cands.forEach(c=>html+=candCard(c));html+=`</div>`;
+  return html;
+}
+
+function renderFPTPRes(votes,cands){const all=[...cands,NWI];const tally={};all.forEach(c=>tally[c.id]=0);votes.forEach(v=>{if(v.selected&&tally[v.selected]!==undefined)tally[v.selected]++;});const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);const winner=sorted[0][0];const tot=votes.length;const w=all.find(c=>c.id===winner);let html='';if(winner==='nwi')html+=`<div class="xb"><div style="font-size:32px">🔥</div><h2>Not worth it! Wins.</h2><p>Re-election needed.</p></div>`;else if(w)html+=`<div class="wb"><div style="font-size:32px">${w.avatar}</div><h2>${w.name} ${S.lang==='en'?'hired!':'job kittachu!'}</h2><p>${w.party} — ${tot>0?Math.round(tally[winner]/tot*100):0}%</p></div>`;html+=`<div class="card"><h2>FPTP tally</h2>`;sorted.forEach(([cid,cnt])=>{const c=all.find(x=>x.id===cid);if(!c)return;const pct=tot>0?Math.round(cnt/tot*100):0;html+=`<div class="br"><div class="bl">${c.avatar} ${c.name.split(' ')[0]}</div><div class="bt"><div class="bf${cid==='nwi'?' nwi-b':''}" style="width:${pct}%"><span class="bc">${cnt}</span></div></div><div class="bpct">${pct}%</div></div>`;});return html+`</div>`;}
+function renderApprovalRes(votes,cands){const all=[...cands,NWI];const tally={};all.forEach(c=>tally[c.id]=0);votes.forEach(v=>{(v.approved||[]).forEach(id=>{if(tally[id]!==undefined)tally[id]++;});});const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);const winner=sorted[0][0];const tot=votes.length;const w=all.find(c=>c.id===winner);let html='';if(winner==='nwi')html+=`<div class="xb"><div style="font-size:32px">🔥</div><h2>Not worth it! Wins.</h2><p>Re-election needed.</p></div>`;else if(w)html+=`<div class="wb"><div style="font-size:32px">${w.avatar}</div><h2>${w.name} ${S.lang==='en'?'hired!':'job kittachu!'}</h2><p>Approved by ${tally[winner]}</p></div>`;html+=`<div class="card"><h2>Approval tally</h2>`;sorted.forEach(([cid,cnt])=>{const c=all.find(x=>x.id===cid);if(!c)return;const pct=tot>0?Math.round(cnt/tot*100):0;html+=`<div class="br"><div class="bl">${c.avatar} ${c.name.split(' ')[0]}</div><div class="bt"><div class="bf appr-b${cid==='nwi'?' nwi-b':''}" style="width:${pct}%"><span class="bc">${cnt}</span></div></div><div class="bpct">${pct}%</div></div>`;});return html+`</div>`;}
+function renderRCVRes(votes,cands){const rcv=runRCV(votes,cands);let html='';if(rcv.winner==='nwi')html+=`<div class="xb"><div style="font-size:32px">🔥</div><h2>Not worth it! Wins.</h2><p>Re-election needed.</p></div>`;else if(rcv.winner){const w=cands.find(c=>c.id===rcv.winner);if(w)html+=`<div class="wb"><div style="font-size:32px">${w.avatar}</div><h2>${w.name} ${S.lang==='en'?'hired!':'job kittachu!'}</h2><p>${w.party}</p></div>`;}html+=`<div class="card"><h2>RCV rounds</h2>`;rcv.rounds.forEach((round,ri)=>{html+=`<div class="rc"><div class="rt">Round ${ri+1}${round.eliminated?' — fired: '+nameOf(round.eliminated,cands):' — Final'}</div>`;const tot=Object.values(round.tally).reduce((a,b)=>a+b,0);Object.entries(round.tally).sort((a,b)=>b[1]-a[1]).forEach(([cid,cnt])=>{const c=cid==='nwi'?{name:'Not worth it!',avatar:'🔥'}:cands.find(x=>x.id===cid);if(!c)return;const pct=tot>0?Math.round(cnt/tot*100):0;html+=`<div class="br"><div class="bl">${c.avatar} ${c.name.split(' ')[0]}</div><div class="bt"><div class="bf${cid==='nwi'?' nwi-b':''}${round.eliminated===cid?' elim-b':''}" style="width:${pct}%"><span class="bc">${cnt}</span></div></div><div class="bpct">${pct}%</div></div>`;});html+=`</div>`;});return html+`</div>`;}
+function renderCondorcetRes(votes,cands){const all=[...cands,NWI];const result=runCondorcet(votes,all);let html='';if(result.type==='winner'){const w=all.find(c=>c.id===result.winner);if(w){if(result.winner==='nwi')html+=`<div class="xb"><div style="font-size:32px">🔥</div><h2>Not worth it! Wins.</h2></div>`;else html+=`<div class="wb"><div style="font-size:32px">${w.avatar}</div><h2>${w.name} hired!</h2><p>Condorcet winner</p></div>`;}}else if(result.type==='cycle'){html+=`<div class="tb"><div style="font-size:32px">🔄</div><h2>Condorcet Paradox!</h2><p>Borda Count decides.</p></div>`;const w=all.find(c=>c.id===result.bordaWinner);if(w)html+=`<div class="wb"><h2>${w.avatar} ${w.name} hired (Borda)</h2></div>`;}html+=`<div class="card"><h2>Head-to-head</h2><div style="overflow-x:auto"><table class="cond-table"><thead><tr><th></th>`;all.forEach(c=>html+=`<th>${c.avatar}</th>`);html+=`</tr></thead><tbody>`;all.forEach(ci=>{html+=`<tr><td style="text-align:left;font-weight:600;color:var(--text)">${ci.avatar} ${ci.name.split(' ')[0]}</td>`;all.forEach(cj=>{if(ci.id===cj.id){html+=`<td>—</td>`;return;}const w=result.matrix[ci.id]&&result.matrix[ci.id][cj.id]||0,l=result.matrix[cj.id]&&result.matrix[cj.id][ci.id]||0;html+=`<td class="${w>l?'cond-win':w<l?'cond-lose':''}">${w}</td>`;});html+=`</tr>`;});html+=`</tbody></table></div></div>`;return html;}
+
+/* ── CIVIC ── */
+async function renderCivicAsync(){
+  const t=T();
+  if(!S.currentInstId){const profile=await getMyProfile();if(profile)S.currentInstId=profile.instId;else return`<div class="card"><div class="msg mi">Join an institution first.</div></div>`;}
+  const inst=await getInst(S.currentInstId);if(!inst)return`<div class="card"><div class="msg me">Institution not found.</div></div>`;
+  const profile=await getMyProfile();const member=profile?await getMember(S.currentInstId,profile.rollNo):null;
+  const civic=await getCivic(S.currentInstId);
+  const totalMembers=(inst.memberRolls||[]).length||1;
+  const threshold=Math.max(2,Math.ceil(totalMembers*CIVIC_THRESHOLD));
+
+  // find winner of any closed election for referendum rights
+  let electedWinner=null;
+  for(const eid of (inst.electionIds||[])){
+    const e=await getElec(eid);if(!e||e.phase!=='closed'||(e.votes||[]).length===0)continue;
+    const sys=VSYSTEMS[e.votingSystem||'rcv'];
+    let winnerId=null;
+    if(sys.id==='fptp'){const tally={};(e.candidates||[]).forEach(c=>tally[c.id]=0);(e.votes||[]).forEach(v=>{if(v.selected)tally[v.selected]=(tally[v.selected]||0)+1;});winnerId=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0]?.[0];}
+    else if(sys.id==='rcv'){const r=runRCV(e.votes||[],e.candidates||[]);winnerId=r.winner;}
+    if(winnerId&&winnerId!=='nwi'){const wc=(e.candidates||[]).find(c=>c.id===winnerId);if(wc){electedWinner={...wc,elecName:e.name,elecId:eid};break;}}
+  }
+
+  const isWinner=electedWinner&&profile&&electedWinner.rollNo===profile.rollNo;
+  const isMember=member&&member.status==='active';
+
+  let html=`<div class="card card-glow"><h2>${t.civic}</h2><p class="sub">${inst.name} · ${S.lang==='en'?`Threshold: ${threshold} signatures needed`:`${threshold} kaiyezhuthu venum`}</p></div>`;
+
+  // INITIATIVE
+  html+=`<div class="civic-card"><h3>⚡ ${t.initiative}</h3>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">${S.lang==='en'?'Any member can propose a policy initiative. Reach the signature threshold to formally log it.':'Yaarum oru initiative propose panlaam. Enough signatures irundha officially record aagum.'}</p>`;
+  if(isMember){html+=`<div style="margin-bottom:12px;background:var(--bg3);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border)">
+    <input id="init-title" placeholder="${S.lang==='en'?'Initiative title':'Initiative thalaipu'}" style="margin-bottom:8px"/>
+    <textarea id="init-desc" placeholder="${S.lang==='en'?'Describe your proposal…':'Unna proposal sollu…'}" style="min-height:60px"></textarea>
+    <button class="btn bp bsm" style="margin-top:8px" onclick="proposeInitiative()">${t.proposeInit}</button>
+    <div id="init-msg"></div>
+  </div>`;}
+  if((civic.initiatives||[]).length===0){html+=`<div style="font-size:13px;color:var(--text3);padding:8px">${S.lang==='en'?'No initiatives yet.':'Initiative illama irukku.'}</div>`;}
+  (civic.initiatives||[]).forEach((item,idx)=>{
+    const hasSigned=item.signatures&&item.signatures.includes(profile?.rollNo);
+    const pct=Math.min(100,Math.round((item.signatures||[]).length/threshold*100));
+    html+=`<div class="civic-item"><div class="ci-title">${item.title}</div><div class="ci-meta">${item.proposerName} · ${new Date(item.ts).toLocaleDateString()}</div>
+      <p style="font-size:12px;color:var(--text2);margin-top:6px">${item.desc}</p>
+      <div class="ci-progress">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:3px"><span>${(item.signatures||[]).length}/${threshold} ${S.lang==='en'?'signatures':'kaiyezhuthu'}</span><span>${pct}%</span></div>
+        <div class="sig-bar"><div class="sig-fill" style="width:${pct}%"></div></div>
+      </div>
+      ${pct>=100?`<div class="msg ms" style="margin-top:8px">${S.lang==='en'?'Threshold reached! Initiative logged.':'Threshold kittachu! Initiative record aaguthu.'}</div>`:
+        isMember&&!hasSigned?`<button class="btn bsm" style="margin-top:8px;border-color:var(--neon2);color:var(--neon2)" onclick="signItem('initiative',${idx})">${t.sign} ✍️</button>`:
+        hasSigned?`<span style="font-size:12px;color:var(--neon2);margin-top:8px;display:block">${t.signed} ✓</span>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // RECALL
+  html+=`<div class="civic-card"><h3>🔴 ${t.recall}</h3>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">${S.lang==='en'?'Initiate a recall against any elected representative. Needs signature threshold.':'Elected representative a recall panlaam. Enough signatures venum.'}</p>`;
+  if(isMember){html+=`<div style="margin-bottom:12px;background:var(--bg3);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border)">
+    <input id="recall-target" placeholder="${S.lang==='en'?'Who to recall (name/roll no)':'Yaara recall panrom (peru/roll)'}" style="margin-bottom:8px"/>
+    <textarea id="recall-reason" placeholder="${S.lang==='en'?'Reason for recall…':'Recall yen nu sollu…'}" style="min-height:60px"></textarea>
+    <button class="btn bd bsm" style="margin-top:8px" onclick="proposeRecall()">${t.proposeRecall}</button>
+    <div id="recall-msg"></div>
+  </div>`;}
+  if((civic.recalls||[]).length===0){html+=`<div style="font-size:13px;color:var(--text3);padding:8px">${S.lang==='en'?'No recall proposals yet.':'Recall illama irukku.'}</div>`;}
+  (civic.recalls||[]).forEach((item,idx)=>{
+    const hasSigned=item.signatures&&item.signatures.includes(profile?.rollNo);
+    const pct=Math.min(100,Math.round((item.signatures||[]).length/threshold*100));
+    html+=`<div class="civic-item"><div class="ci-title">${S.lang==='en'?'Recall':'Recall'}: ${item.target}</div><div class="ci-meta">${item.proposerName} · ${new Date(item.ts).toLocaleDateString()}</div>
+      <p style="font-size:12px;color:var(--text2);margin-top:6px">${item.reason}</p>
+      <div class="ci-progress">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:3px"><span>${(item.signatures||[]).length}/${threshold}</span><span>${pct}%</span></div>
+        <div class="sig-bar"><div class="sig-fill" style="width:${pct}%;background:var(--neon4)"></div></div>
+      </div>
+      ${pct>=100?`<div class="msg me" style="margin-top:8px">${S.lang==='en'?'Recall threshold reached! Formal recall triggered.':'Recall threshold kittachu!'}</div>`:
+        isMember&&!hasSigned?`<button class="btn bsm" style="margin-top:8px;border-color:var(--neon4);color:var(--neon4)" onclick="signItem('recall',${idx})">${t.sign} ✍️</button>`:
+        hasSigned?`<span style="font-size:12px;color:var(--neon4);margin-top:8px;display:block">${t.signed} ✓</span>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // REFERENDUM
+  html+=`<div class="civic-card"><h3>🏛️ ${t.referendum}</h3>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px">${S.lang==='en'?'Only elected representatives can put a yes/no question to all members.':'Elected winner mattum referendum kelu kekalam.'}</p>`;
+  if(isWinner){html+=`<div style="margin-bottom:12px;background:var(--bg3);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border2)">
+    <div class="msg mi" style="margin-bottom:8px">${S.lang==='en'?`You are the elected representative of ${electedWinner.elecName}. You can propose a referendum.`:`Nee ${electedWinner.elecName} la elected. Referendum propose panlaam.`}</div>
+    <input id="ref-question" placeholder="${S.lang==='en'?'Your yes/no question for the institution…':'Kuzhu kitta kekara question…'}"/>
+    <button class="btn bp bsm" style="margin-top:8px" onclick="proposeReferendum()">${t.newRef}</button>
+    <div id="ref-msg"></div>
+  </div>`;}else if(!electedWinner){html+=`<div class="msg mw" style="margin-bottom:10px">${S.lang==='en'?'No elected representative yet. Close an election to enable referendum.':'Ippo vara elected winner illai.'}</div>`;}
+  else{html+=`<div class="msg mi" style="margin-bottom:10px">${S.lang==='en'?`Current representative: ${electedWinner.name} (${electedWinner.elecName})`:`Ippo vara elected: ${electedWinner.name}`}</div>`;}
+  if((civic.referendums||[]).length===0){html+=`<div style="font-size:13px;color:var(--text3);padding:8px">${S.lang==='en'?'No referendums yet.':'Referendum illama irukku.'}</div>`;}
+  (civic.referendums||[]).forEach((item,idx)=>{
+    const hasVoted=item.yesVotes?.includes(profile?.rollNo)||item.noVotes?.includes(profile?.rollNo);
+    const yes=(item.yesVotes||[]).length,no=(item.noVotes||[]).length,total=yes+no;
+    const yesPct=total>0?Math.round(yes/total*100):50;
+    html+=`<div class="civic-item"><div class="ci-title">${item.question}</div><div class="ci-meta">${item.proposerName} · ${new Date(item.ts).toLocaleDateString()}</div>
+      ${total>0?`<div class="ci-progress" style="margin-top:8px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-bottom:3px"><span style="color:var(--neon2)">Yes: ${yes}</span><span style="color:var(--neon4)">No: ${no}</span></div>
+        <div class="sig-bar"><div class="sig-fill" style="width:${yesPct}%;background:var(--neon2)"></div></div>
+      </div>`:''}
+      ${isMember&&!hasVoted?`<div class="ref-vote">
+        <div class="ref-btn ref-yes" onclick="voteRef(${idx},'yes')">${t.voteYes}</div>
+        <div class="ref-btn ref-no" onclick="voteRef(${idx},'no')">${t.voteNo}</div>
+      </div>`:hasVoted?`<span style="font-size:12px;color:var(--text2);margin-top:6px;display:block">${S.lang==='en'?'You voted on this referendum.':'Nee already vote puttaiya.'}</span>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+async function acknowledgeInitiative(idx){
+  const civic=await getCivic(S.currentInstId);
+  const ackEl=el('ack-'+idx);if(!ackEl)return;
+  const text=ackEl.value.trim();if(!text)return;
+  civic.initiatives[idx].acknowledgement=text;
+  await setCivic(S.currentInstId,civic);render();
+}
+
+async function proposeInitiative(){
+  const profile=await getMyProfile();if(!profile)return;
+  const member=await getMember(S.currentInstId,profile.rollNo);if(!member)return;
+  const title=el('init-title').value.trim(),desc=el('init-desc').value.trim(),msg=el('init-msg');
+  if(!title||!desc){msg.innerHTML=`<div class="msg me">Fill in all fields.</div>`;return;}
+  const civic=await getCivic(S.currentInstId);
+  civic.initiatives.push({title,desc,proposerName:member.name,proposerRoll:profile.rollNo,signatures:[profile.rollNo],ts:Date.now()});
+  await setCivic(S.currentInstId,civic);msg.innerHTML=`<div class="msg ms">Initiative proposed!</div>`;setTimeout(()=>render(),800);
+}
+
+async function proposeRecall(){
+  const profile=await getMyProfile();if(!profile)return;
+  const member=await getMember(S.currentInstId,profile.rollNo);if(!member)return;
+  const target=el('recall-target').value.trim(),reason=el('recall-reason').value.trim(),msg=el('recall-msg');
+  if(!target||!reason){msg.innerHTML=`<div class="msg me">Fill in all fields.</div>`;return;}
+  const civic=await getCivic(S.currentInstId);
+  civic.recalls.push({target,reason,proposerName:member.name,proposerRoll:profile.rollNo,signatures:[profile.rollNo],ts:Date.now()});
+  await setCivic(S.currentInstId,civic);msg.innerHTML=`<div class="msg ms">Recall proposed!</div>`;setTimeout(()=>render(),800);
+}
+
+async function proposeReferendum(){
+  const profile=await getMyProfile();if(!profile)return;
+  const member=await getMember(S.currentInstId,profile.rollNo);if(!member)return;
+  const question=el('ref-question').value.trim(),msg=el('ref-msg');
+  if(!question){msg.innerHTML=`<div class="msg me">Enter a question.</div>`;return;}
+  const civic=await getCivic(S.currentInstId);
+  civic.referendums.push({question,proposerName:member.name,proposerRoll:profile.rollNo,yesVotes:[],noVotes:[],ts:Date.now()});
+  await setCivic(S.currentInstId,civic);msg.innerHTML=`<div class="msg ms">Referendum posted!</div>`;setTimeout(()=>render(),800);
+}
+
+async function signItem(type,idx){
+  const profile=await getMyProfile();if(!profile)return;
+  const civic=await getCivic(S.currentInstId);
+  const arr=civic[type==='initiative'?'initiatives':'recalls'];
+  if(!arr[idx].signatures.includes(profile.rollNo))arr[idx].signatures.push(profile.rollNo);
+  await setCivic(S.currentInstId,civic);render();
+}
+
+async function voteRef(idx,choice){
+  const profile=await getMyProfile();if(!profile)return;
+  const civic=await getCivic(S.currentInstId);const ref=civic.referendums[idx];
+  if(ref.yesVotes.includes(profile.rollNo)||ref.noVotes.includes(profile.rollNo))return;
+  if(choice==='yes')ref.yesVotes.push(profile.rollNo);else ref.noVotes.push(profile.rollNo);
+  await setCivic(S.currentInstId,civic);render();
+}
+
+/* ── HELP ── */
+function renderHelp(){
+  const systems=['fptp','rcv','approval','condorcet'];const labels=['FPTP','RCV','Approval','Condorcet'];
+  let html=`<div class="card"><h2>${T().help}</h2><p class="sub">${S.lang==='en'?'Pick a voting system to learn how it works':'Oru vaaku murai select pannu, paakalaam'}</p><div class="help-tabs">`;
+  systems.forEach((s,i)=>html+=`<button class="help-tab${S.helpSystem===s?' active':''}" onclick="setHelpSystem('${s}')">${labels[i]}</button>`);
+  html+=`</div></div>`;
+  if(S.helpSystem==='fptp')html+=renderHelpFPTP();
+  else if(S.helpSystem==='rcv')html+=renderHelpRCV();
+  else if(S.helpSystem==='approval')html+=renderHelpApproval();
+  else if(S.helpSystem==='condorcet')html+=renderHelpCondorcet();
+  return html;
+}
+function setHelpSystem(s){S.helpSystem=s;S.helpStep=0;render();}
+function setHelpStep(i){S.helpStep=i;render();}
+const HMOCK={cands:[{id:'riya',name:'Riya',avatar:'🦁',color:'#8B5CF6'},{id:'dev',name:'Dev',avatar:'🚀',color:'#22D3A0'},{id:'zara',name:'Zara',avatar:'🌟',color:'#F59E0B'},{id:'arjun',name:'Arjun',avatar:'💡',color:'#F43F5E'}],votes:{riya:16,dev:11,zara:8,arjun:5},total:40};
+function hbar(name,avatar,cnt,total,color,tag=''){const pct=Math.round(cnt/total*100);return`<div class="mock-bar"><div class="mock-label">${avatar} ${name}</div><div class="mock-track"><div class="mock-fill" style="width:${pct}%;background:${color}"><span class="mock-cnt">${cnt}</span></div></div><div style="font-size:11px;min-width:54px;text-align:right;color:${color}">${tag||pct+'%'}</div></div>`;}
+function renderHelpFPTP(){const steps=[{title:'40 voters, 4 candidates',desc:'Everyone picks exactly one. Most votes wins.',content:HMOCK.cands.map(c=>hbar(c.name,c.avatar,HMOCK.votes[c.id],HMOCK.total,c.color)).join('')},{title:'Riya wins with just 40%',desc:'60% didn\'t want Riya — but she wins. Dev, broadly liked, gets nothing.',content:HMOCK.cands.map((c,i)=>hbar(c.name,c.avatar,HMOCK.votes[c.id],HMOCK.total,i===0?c.color:'#6B6285',i===0?'HIRED ✓':'')).join('')+`<div class="catch-box" style="background:rgba(244,63,94,0.1);color:#FCA5A5">60% didn\'t choose Riya. The spoiler effect — Zara splitting Dev\'s votes hands Riya the win.</div>`},{title:'The spoiler effect',desc:'If Zara drops out, her votes go to Dev — Dev wins 19 vs 16. With Zara in, Riya wins. This is FPTP\'s biggest flaw.',content:`<div class="catch-box" style="background:rgba(245,158,11,0.1);color:#FCD34D">FPTP works fine with 2 candidates. With 3+, it gets messy and unfair.</div>`}];return renderHelpSteps(steps,'fptp');}
+function renderHelpRCV(){
+  const rounds=[{tally:{riya:16,dev:11,zara:8,arjun:5},elim:'arjun'},{tally:{riya:16,dev:14,zara:10},elim:'zara'},{tally:{riya:19,dev:21},elim:null}];
+  const names={riya:'🦁 Riya',dev:'🚀 Dev',zara:'🌟 Zara',arjun:'💡 Arjun'};const colors={riya:'#8B5CF6',dev:'#22D3A0',zara:'#F59E0B',arjun:'#F43F5E'};
+  function rcvRound(round,active){let h='';active.forEach(id=>{const cnt=round.tally[id]||0,tot=Object.values(round.tally).reduce((a,b)=>a+b,0),pct=Math.round(cnt/tot*100),elim=round.elim===id;h+=`<div class="mock-bar"><div class="mock-label" style="${elim?'text-decoration:line-through;color:var(--text3)':''}">${names[id]}</div><div class="mock-track"><div class="mock-fill" style="width:${pct}%;background:${elim?'var(--text3)':colors[id]}"><span class="mock-cnt">${cnt}</span></div></div><div style="font-size:11px;min-width:54px;text-align:right;color:${elim?'var(--neon4)':colors[id]}">${elim?'Fired 🔥':pct+'%'}</div></div>`;});if(round.elim)h+=`<div class="catch-box" style="background:rgba(245,158,11,0.1);color:#FCD34D">${names[round.elim]} eliminated — votes transfer.</div>`;return h;}
+  const steps=[{title:'Voters rank all candidates',desc:'1st, 2nd, 3rd, 4th choice. If your first pick loses, your vote transfers.',content:`<div class="catch-box" style="background:rgba(34,211,160,0.1);color:var(--neon2)">Your vote is never wasted — it always counts for your best available choice.</div>`},{title:'Round 1 — Arjun eliminated',desc:'Arjun is last with 5 votes. Eliminated. His votes transfer to 2nd choices.',content:rcvRound(rounds[0],['riya','dev','zara','arjun'])},{title:'Round 2 — Zara eliminated',desc:'Dev gains from Arjun\'s transfers. Zara is now last.',content:rcvRound(rounds[1],['riya','dev','zara'])},{title:'Dev wins with a majority!',desc:'Zara\'s votes mostly go to Dev. Dev wins 21-19 despite fewer first-choice votes.',content:rcvRound(rounds[2],['riya','dev'])+`<div class="catch-box" style="background:rgba(34,211,160,0.1);color:var(--neon2)">RCV finds the most broadly preferred candidate — not just the most polarising one.</div>`}];
+  return renderHelpSteps(steps,'rcv');
+}
+function renderHelpApproval(){const steps=[{title:'Tick everyone you\'re OK with',desc:'No ranking. For each candidate: approve or not. As many as you want.',content:`<div style="font-size:13px;line-height:1.8;color:var(--text2)">Voter A: Dev ✓, Zara ✓<br>Voter B: Riya ✓, Dev ✓<br>Voter C: Riya ✓<br><br>Most approval ticks wins.</div>`},{title:'Dev wins by approval',desc:'Dev gets most approvals — fewest people disliked him.',content:[hbar('Riya','🦁',22,40,'#8B5CF6','22'),hbar('Dev','🚀',28,40,'#22D3A0','HIRED ✓'),hbar('Zara','🌟',18,40,'#F59E0B','18'),hbar('Arjun','💡',12,40,'#F43F5E','12')].join('')+`<div class="catch-box" style="background:rgba(34,211,160,0.1);color:var(--neon2)">Dev wins not because everyone loves him — but because fewest people objected.</div>`},{title:'The catch — bullet voting',desc:'Strategic voters only tick one candidate to not help rivals — reducing it to FPTP.',content:`<div class="catch-box" style="background:rgba(245,158,11,0.1);color:#FCD34D">Honest voter approves 2–3. Strategic voter approves 1. Strategy can distort results.</div>`}];return renderHelpSteps(steps,'approval');}
+function renderHelpCondorcet(){const steps=[{title:'Head-to-head tournament',desc:'Voters rank all. Then every pair is compared one-on-one.',content:`<div style="font-size:13px;line-height:1.8;color:var(--text2)">Dev vs Riya: 24 prefer Dev → Dev wins<br>Dev vs Zara: 26 prefer Dev → Dev wins<br>Dev vs Arjun: 30 prefer Dev → Dev wins</div>`},{title:'Dev is Condorcet winner',desc:'Dev beats every single opponent — most democratically legitimate.',content:[hbar('Dev','🚀',3,4,'#22D3A0','3 wins'),hbar('Riya','🦁',2,4,'#8B5CF6','2 wins'),hbar('Zara','🌟',1,4,'#F59E0B','1 win'),hbar('Arjun','💡',0,4,'#F43F5E','0 wins')].join('')+`<div class="catch-box" style="background:rgba(34,211,160,0.1);color:var(--neon2)">Beats everyone in a fair fight — the strongest democratic mandate.</div>`},{title:'The Condorcet Paradox',desc:'Sometimes no winner exists. A beats B, B beats C, C beats A. Arrow proved this is unavoidable in any voting system.',content:`<div style="font-size:13px;line-height:1.8;color:var(--text2)">15 voters: Riya>Dev>Zara<br>13 voters: Dev>Zara>Riya<br>12 voters: Zara>Riya>Dev<br><br>Riya beats Dev. Dev beats Zara. Zara beats Riya. 🔄 Infinite loop!</div><div class="catch-box" style="background:rgba(245,158,11,0.1);color:#FCD34D">When paradox occurs — Kuda-olai uses Borda Count as tiebreaker.</div>`}];return renderHelpSteps(steps,'condorcet');}
+function renderHelpSteps(steps,sys){const step=S.helpStep||0;const s=steps[Math.min(step,steps.length-1)];const c={fptp:'#22D3A0',rcv:'#8B5CF6',approval:'#F59E0B',condorcet:'#F43F5E'};return`<div class="card" style="border-top:2px solid ${c[sys]}"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px"><h2 style="color:${c[sys]}">${VSYSTEMS[sys].full}</h2><span class="step-badge">${step+1}/${steps.length}</span></div><div class="help-step"><h3 style="margin-bottom:6px;color:var(--text)">${s.title}</h3><p style="font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.6">${s.desc}</p>${s.content}</div><div class="step-nav">${step>0?`<button class="btn bsm" onclick="setHelpStep(${step-1})">← Back</button>`:'<div></div>'}<div style="flex:1"></div>${step<steps.length-1?`<button class="btn bsm bp" onclick="setHelpStep(${step+1})">Next →</button>`:`<span style="font-size:13px;font-weight:600;color:${c[sys]}">Done! Try another.</span>`}</div></div>`;}
+
+/* ── MGR AUTH ── */
+function renderMgrAuth(){
+  return`<div style="max-width:380px;margin:2rem auto">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:36px">🏛️</div>
+      <h1 style="margin-top:8px;font-weight:800;background:linear-gradient(135deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Kuda-olai</h1>
+      <p style="font-size:13px;color:var(--text2)">Manager Dashboard</p>
+      <div style="font-size:11px;color:var(--text3)">${APP_VERSION}</div>
+    </div>
+    <div id="pindots" class="pin-dots"><div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div><div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div></div>
+    <div id="pin-err" style="text-align:center;font-size:13px;color:var(--neon4);min-height:20px;margin-bottom:8px"></div>
+    <div class="pin-grid">${[1,2,3,4,5,6,7,8,9,'','0','⌫'].map(k=>`<button class="pin-btn" onclick="pinPress('${k}')">${k}</button>`).join('')}</div>
+    <div style="text-align:center;margin-top:1rem"><button class="btn" onclick="S.view='splash';render()">← Back</button></div>
+    <div style="margin-top:1.5rem;background:var(--bg3);border-radius:var(--radius);padding:1rem;border:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:700;color:var(--neon);margin-bottom:8px;letter-spacing:1px">CREATE NEW INSTITUTION</div>
+      <label style="margin-top:0">${T().instName}</label><input id="ne-inst" placeholder="PSG School Chennai"/>
+      <label>${T().organiser}</label><input id="ne-org" placeholder="Ms. Priya"/>
+      <label>${T().pin}</label><input id="ne-pin" type="password" maxlength="4" placeholder="••••" inputmode="numeric"/>
+      <label>${T().enrollMethod}</label>
+      <div class="enroll-method-grid">${Object.values(ENROLL_METHODS).map(m=>`<div class="em-card${m.id==='open'?' selected':''}" id="em-${m.id}" onclick="selectEM('${m.id}')"><div class="em-name">${m.name}</div><div class="em-desc">${m.desc}</div></div>`).join('')}</div>
+      <input type="hidden" id="ne-em" value="open"/>
+      <div style="margin-top:10px"><button class="btn bp" onclick="createInstitution()">Create institution</button></div>
+      <div id="ce-msg"></div>
+    </div>
+  </div>`;
+}
+function selectEM(id){el('ne-em').value=id;Object.keys(ENROLL_METHODS).forEach(k=>{const c=el('em-'+k);if(c)c.classList.toggle('selected',k===id);});}
+function pinPress(k){
+  if(k==='')return;if(k==='⌫'){S.pinInput=S.pinInput.slice(0,-1);}else if(S.pinInput.length<4){S.pinInput+=k;}
+  for(let i=0;i<4;i++){const d=el('pd'+i);if(d)d.classList.toggle('filled',i<S.pinInput.length);}
+  if(S.pinInput.length===4)checkPin();
+}
+async function checkPin(){
+  const pindots=el('pindots');
+  if(pindots)pindots.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;gap:8px;height:34px"><div class="spinner"></div><span style="font-size:13px;color:var(--text2)">Checking…</span></div>`;
+  const err=el('pin-err');if(err)err.textContent='';
+  const ids=await getMyInsts();let found=null;
+  for(const id of ids){const inst=await getInst(id);if(inst&&inst.pin===S.pinInput){found={id,inst};break;}}
+  if(found){S.currentInstId=found.id;S.mgrAuthed=true;S.mgrPin=S.pinInput;render();}
+  else{if(pindots)pindots.innerHTML=`<div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div><div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>`;if(err)err.textContent='Incorrect PIN. Try again.';S.pinInput='';}
+}
+
+/* ── MGR SHELL ── */
+function renderMgrShell(){
+  const tabs=['overview','members','elections','civic','notify'];const labels=[T().overview,T().members,T().elections,T().civic,T().notify];
+  return`<div class="mgr-header">
+    <div><h2>Manager — Kuda-olai <span style="font-size:11px;color:var(--text3)">${APP_VERSION}</span></h2><p id="mgr-sub">Loading…</p></div>
+    <div style="display:flex;gap:8px">
+      <button class="lang-toggle" onclick="toggleLang()">${S.lang==='en'?'தமிழ்':'EN'}</button>
+      <button class="btn bsm" onclick="S.view='splash';S.mgrAuthed=false;S.mgrPin='';S.pinInput='';render()">${T().logout}</button>
+    </div>
+  </div>
+  <div class="mgr-nav">${tabs.map((t,i)=>`<button class="${S.mgrTab===t?'active':''}" onclick="setMgrTab('${t}')">${labels[i]}</button>`).join('')}</div>
+  <div id="mgr-tab-content"><div style="padding:1rem;color:var(--text2)">Loading…</div></div>`;
+}
+function setMgrTab(t){S.mgrTab=t;render();}
+
+async function loadMgrTab(){
+  const inst=await getInst(S.currentInstId);if(!inst)return;
+  const sub=el('mgr-sub');if(sub)sub.textContent=`${inst.name} · Code: ${S.currentInstId}`;
+  const cont=el('mgr-tab-content');if(!cont)return;
+  if(S.mgrTab==='overview')cont.innerHTML=await renderMgrOverview(inst);
+  else if(S.mgrTab==='members')cont.innerHTML=await renderMgrMembers(inst);
+  else if(S.mgrTab==='elections')cont.innerHTML=await renderMgrElections(inst);
+  else if(S.mgrTab==='civic')cont.innerHTML=await renderMgrCivic(inst);
+  else if(S.mgrTab==='notify')cont.innerHTML=await renderMgrNotify(inst);
+}
+
+async function renderMgrOverview(inst){
+  const rolls=inst.memberRolls||[];let activeCount=0,pendingCount=0;
+  for(const r of rolls){const m=await getMember(S.currentInstId,r);if(m){if(m.status==='active')activeCount++;else pendingCount++;}}
+  const elecIds=inst.electionIds||[];
+  let html=`<div class="card card-glow"><h2>${inst.name}</h2>
+    <p class="sub">Code: <strong style="color:var(--neon)">${S.currentInstId}</strong> · ${ENROLL_METHODS[inst.enrollMethod||'open'].name}</p>
+    <div class="sg"><div class="sb"><div class="n">${activeCount}</div><div class="l">${T().members}</div></div>
+    <div class="sb"><div class="n">${pendingCount}</div><div class="l">${T().pendingApproval}</div></div>
+    <div class="sb"><div class="n">${elecIds.length}</div><div class="l">${T().elections}</div></div></div>
+    <hr class="sep"><h3 style="margin-bottom:10px;color:var(--neon)">${T().createElec}</h3>
+    <label>${T().elecName}</label><input id="new-elec-name" placeholder="Class President 2026"/>
+    <label>${T().votingSystem}</label>
+    <div class="vsys-grid">${Object.values(VSYSTEMS).map(v=>`<div class="vsys-card${v.id==='rcv'?' selected':''}" id="vsys-${v.id}" onclick="selectVsys('${v.id}')"><div class="vsys-name">${v.full}</div><div class="vsys-desc">${v.desc}</div></div>`).join('')}</div>
+    <input type="hidden" id="new-elec-vsys" value="rcv"/>
+    <div style="margin-top:10px"><button class="btn bp" onclick="createElection()">${T().createElec}</button></div>
+    <div id="new-elec-msg"></div></div>`;
+  if(elecIds.length>0){
+    html+=`<div class="card"><h2>${T().elections}</h2>`;
+    for(const eid of elecIds){
+      const e=await getElec(eid);if(!e)continue;const sys=VSYSTEMS[e.votingSystem||'rcv'];
+      html+=`<div class="el-row"><div><div class="en">${e.name}<span class="sys-badge sys-${sys.id}">${sys.name}</span></div>
+        <div class="em">${(e.candidates||[]).length} candidates · ${(e.votes||[]).length} votes</div>
+        <div style="margin-top:3px">${phaseLabel(e.phase)}</div></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${e.phase==='nominating'?`<button class="btn bsm bg" onclick="mgrSetPhase('${eid}','voting')">${T().openVoting}</button>`:''}
+          ${e.phase==='voting'?`<button class="btn bsm bd" onclick="mgrSetPhase('${eid}','closed')">${T().closeVoting}</button>`:''}
+          ${e.phase==='closed'?`<button class="btn bsm bp" onclick="mgrSetPhase('${eid}','nominating')">${T().reopen}</button>`:''}
+          <button class="btn bsm" onclick="selectElecMgr('${eid}')">${T().manage}</button>
+        </div></div>`;
+    }
+    html+=`</div>`;
+  }
+  return html;
+}
+
+async function renderMgrMembers(inst){
+  const rolls=inst.memberRolls||[];const method=inst.enrollMethod||'open';
+  let html=`<div class="card"><h2>${T().members}</h2><p class="sub">${ENROLL_METHODS[method].name}</p>`;
+  if(method==='preapproved'){
+    const approved=inst.approvedRolls||[];
+    html+=`<hr class="sep"><h3 style="margin-bottom:8px;color:var(--neon)">${T().preApprovedRolls}</h3>
+      <textarea id="approved-rolls" style="min-height:100px" placeholder="2024CS101\n2024CS102">${approved.join('\n')}</textarea>
+      <button class="btn bp bsm" style="margin-top:8px" onclick="saveApprovedRolls()">${T().saveList}</button>
+      <div id="approved-msg"></div><hr class="sep">`;
+  }
+  const pending=[],active=[];
+  for(const r of rolls){const m=await getMember(S.currentInstId,r);if(m){if(m.status==='pending')pending.push(m);else active.push(m);}}
+  if(pending.length>0){
+    html+=`<h3 style="margin-bottom:8px;color:var(--neon3)">${T().pendingApproval} (${pending.length})</h3>`;
+    pending.forEach(m=>{html+=`<div class="mc"><div><div class="mn">${m.name}</div><div class="mr">Roll: ${m.rollNo}</div></div><div style="display:flex;gap:6px"><button class="btn bsm bg" onclick="approveMember('${m.rollNo}')">${T().approve}</button><button class="btn bsm bd" onclick="rejectMember('${m.rollNo}')">${T().reject}</button></div></div>`;});
+    html+=`<hr class="sep">`;
+  }
+  html+=`<h3 style="margin-bottom:8px">${T().activeMembers} (${active.length})</h3>`;
+  if(!active.length)html+=`<div style="font-size:13px;color:var(--text3);padding:8px 0">${T().noMembers}</div>`;
+  active.forEach(m=>{html+=`<div class="mc"><div><div class="mn">${m.name}</div><div class="mr">Roll: ${m.rollNo} · Voted in ${(m.votedIn||[]).length} election(s)</div></div><button class="btn bsm bd" onclick="removeMember('${m.rollNo}')">${T().remove}</button></div>`;});
+  return html+`</div>`;
+}
+
+async function renderMgrElections(inst){
+  const elecIds=inst.electionIds||[];
+  if(!S.currentElecId||!elecIds.includes(S.currentElecId))return`<div class="card"><div class="msg mi">Select an election from Overview to manage it.</div></div>`;
+  const e=await getElec(S.currentElecId);if(!e)return`<div class="card"><div class="msg me">Election not found.</div></div>`;
+  const sys=VSYSTEMS[e.votingSystem||'rcv'];
+  let html=`<div class="card"><h2>${e.name}</h2><p class="sub"><span class="sys-badge sys-${sys.id}">${sys.full}</span> · ${phaseLabel(e.phase)}</p>
+    <div class="sg"><div class="sb"><div class="n">${(e.candidates||[]).length}</div><div class="l">Candidates</div></div><div class="sb"><div class="n">${(e.votes||[]).length}</div><div class="l">Votes</div></div><div class="sb"><div class="n">${phaseText(e.phase)}</div><div class="l">Phase</div></div></div>
+    <hr class="sep"><h3 style="margin-bottom:10px;color:var(--neon)">Timeline</h3>
+    <label>${T().nomDeadline}</label><input type="datetime-local" id="nd" value="${e.nomDeadline||''}" onchange="saveDeadlines()"/>
+    <label>${T().voteDeadline}</label><input type="datetime-local" id="vd" value="${e.voteDeadline||''}" onchange="saveDeadlines()"/></div>`;
+  html+=`<div class="card"><h2>Candidates</h2>`;
+  if(!(e.candidates||[]).length)html+=`<div style="font-size:13px;color:var(--text3);padding:8px">${T().noCandidates}</div>`;
+  (e.candidates||[]).forEach(c=>{html+=`<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px"><div style="flex:1">${candCard(c,true)}</div><button class="btn bsm bd" style="margin-top:6px;flex-shrink:0" onclick="removeCandidate('${c.id}')">${T().remove}</button></div>`;});
+  html+=`</div>`;
+  if((e.votes||[]).length>0){
+    html+=`<div class="card"><h2>${T().liveResults}</h2>`;
+    const votes=e.votes||[];const cands=e.candidates||[];
+    if(sys.id==='fptp'){const all=[...cands,NWI];const tally={};all.forEach(c=>tally[c.id]=0);votes.forEach(v=>{if(v.selected)tally[v.selected]=(tally[v.selected]||0)+1;});Object.entries(tally).sort((a,b)=>b[1]-a[1]).forEach(([cid,cnt])=>{const c=all.find(x=>x.id===cid);if(!c)return;const pct=votes.length>0?Math.round(cnt/votes.length*100):0;html+=`<div class="br"><div class="bl">${c.avatar} ${c.name.split(' ')[0]}</div><div class="bt"><div class="bf" style="width:${pct}%"><span class="bc">${cnt}</span></div></div><div class="bpct">${pct}%</div></div>`;});}
+    else if(sys.id==='approval'){const all=[...cands,NWI];const tally={};all.forEach(c=>tally[c.id]=0);votes.forEach(v=>{(v.approved||[]).forEach(id=>{if(tally[id]!==undefined)tally[id]++;});});Object.entries(tally).sort((a,b)=>b[1]-a[1]).forEach(([cid,cnt])=>{const c=all.find(x=>x.id===cid);if(!c)return;html+=`<div class="br"><div class="bl">${c.avatar} ${c.name.split(' ')[0]}</div><div class="bt"><div class="bf appr-b" style="width:${votes.length>0?Math.round(cnt/votes.length*100):0}%"><span class="bc">${cnt}</span></div></div><div class="bpct">${cnt}</div></div>`;});}
+    else{const rcv=runRCV(votes,cands);if(rcv.winner==='nwi')html+=`<div class="xb" style="padding:.75rem"><h2>Not worth it! leading</h2></div>`;else if(rcv.winner){const w=cands.find(c=>c.id===rcv.winner);if(w)html+=`<div class="wb" style="padding:.75rem"><h2>${w.avatar} ${w.name} leading</h2></div>`;}if(rcv.rounds.length>0){const round=rcv.rounds[0];const tot=Object.values(round.tally).reduce((a,b)=>a+b,0);Object.entries(round.tally).sort((a,b)=>b[1]-a[1]).forEach(([cid,cnt])=>{const c=cid==='nwi'?{name:'Not worth it!',avatar:'🔥'}:cands.find(x=>x.id===cid);if(!c)return;const pct=tot>0?Math.round(cnt/tot*100):0;html+=`<div class="br"><div class="bl">${c.avatar} ${c.name.split(' ')[0]}</div><div class="bt"><div class="bf${cid==='nwi'?' nwi-b':''}" style="width:${pct}%"><span class="bc">${cnt}</span></div></div><div class="bpct">${pct}%</div></div>`;});}}
+    html+=`</div>`;
+  }
+  return html;
+}
+
+async function renderMgrCivic(inst){
+  const civic=await getCivic(S.currentInstId);
+  const totalMembers=(inst.memberRolls||[]).length||1;
+  const threshold=Math.max(2,Math.ceil(totalMembers*CIVIC_THRESHOLD));
+  const statusBadge=(item,threshold)=>{
+    const count=(item.signatures||item.yesVotes||[]).length;
+    if(item.actioned)return`<span class="pill pa">நடவடிக்கை எடுக்கப்பட்டது</span>`;
+    if(count>=threshold)return`<span class="pill pg">வரம்பு அடையப்பட்டது ✓</span>`;
+    return`<span class="pill pp">நிலுவையில் உள்ளது</span>`;
+  };
+
+  let html=`<div class="card card-glow"><h2 style="color:var(--neon)">குடிமை நடவடிக்கைகள் — மேலாண்மை</h2>
+    <p class="sub">${inst.name} · வரம்பு: ${threshold} கையெழுத்துகள் தேவை</p></div>`;
+
+  // INITIATIVES
+  html+=`<div class="card"><h2 style="color:var(--neon2)">⚡ முன்முயற்சிகள் (${(civic.initiatives||[]).length})</h2>`;
+  if(!(civic.initiatives||[]).length){html+=`<div style="font-size:13px;color:var(--text3);padding:8px">முன்முயற்சிகள் எதுவும் இல்லை.</div>`;}
+  (civic.initiatives||[]).forEach((item,idx)=>{
+    const sigs=item.signatures||[];const pct=Math.min(100,Math.round(sigs.length/threshold*100));
+    html+=`<div class="civic-item">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div class="ci-title">${item.title}</div>
+        ${statusBadge(item,threshold)}
+      </div>
+      <div class="ci-meta" style="margin-top:4px">முன்மொழிந்தவர்: <strong>${item.proposerName}</strong> · சேர்க்கை எண்: ${item.proposerRoll} · ${new Date(item.ts).toLocaleDateString('ta-IN')}</div>
+      <p style="font-size:13px;color:var(--text2);margin-top:8px;line-height:1.6;background:var(--bg4);padding:10px;border-radius:var(--radius-sm)">${item.desc}</p>
+      <div class="ci-progress" style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px">
+          <span>${sigs.length}/${threshold} கையெழுத்துகள்</span><span>${pct}%</span>
+        </div>
+        <div class="sig-bar"><div class="sig-fill" style="width:${pct}%"></div></div>
+      </div>
+      ${sigs.length>0?`<div style="margin-top:10px">
+        <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">கையெழுத்திட்டவர்கள் (${sigs.length}):</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${sigs.map(r=>`<span style="background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:2px 10px;font-size:11px;color:var(--neon2)">${r}</span>`).join('')}</div>
+      </div>`:''}
+      ${item.acknowledgement?`<div style="margin-top:10px;background:rgba(139,92,246,0.1);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:10px">
+        <div style="font-size:11px;font-weight:700;color:var(--neon);margin-bottom:4px">தேர்ந்தெடுக்கப்பட்ட பிரதிநிதியின் பதில்:</div>
+        <div style="font-size:13px;color:var(--text2)">${item.acknowledgement}</div>
+      </div>`:''}
+      ${!item.actioned?`<div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn bsm bg" onclick="mgrActionCivic('initiative',${idx},'actioned')">${S.lang==='en'?'Mark as Actioned':'நடவடிக்கை எடுக்கப்பட்டது'}</button>
+        <button class="btn bsm bd" onclick="mgrActionCivic('initiative',${idx},'dismiss')">${S.lang==='en'?'Dismiss':'நிராகரிக்கவும்'}</button>
+      </div>`:`<div class="msg ms" style="margin-top:8px">${S.lang==='en'?'Actioned by manager.':'மேலாளரால் நடவடிக்கை எடுக்கப்பட்டது.'}</div>`}
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // RECALLS
+  html+=`<div class="card"><h2 style="color:var(--neon4)">🔴 திரும்ப அழைப்புகள் (${(civic.recalls||[]).length})</h2>`;
+  if(!(civic.recalls||[]).length){html+=`<div style="font-size:13px;color:var(--text3);padding:8px">திரும்ப அழைப்புகள் எதுவும் இல்லை.</div>`;}
+  (civic.recalls||[]).forEach((item,idx)=>{
+    const sigs=item.signatures||[];const pct=Math.min(100,Math.round(sigs.length/threshold*100));
+    html+=`<div class="civic-item" style="border-color:rgba(244,63,94,0.2)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div class="ci-title">திரும்ப அழைப்பு: <span style="color:var(--neon4)">${item.target}</span></div>
+        ${statusBadge(item,threshold)}
+      </div>
+      <div class="ci-meta" style="margin-top:4px">முன்மொழிந்தவர்: <strong>${item.proposerName}</strong> · சேர்க்கை எண்: ${item.proposerRoll} · ${new Date(item.ts).toLocaleDateString('ta-IN')}</div>
+      <p style="font-size:13px;color:var(--text2);margin-top:8px;line-height:1.6;background:var(--bg4);padding:10px;border-radius:var(--radius-sm)">${item.reason}</p>
+      <div class="ci-progress" style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px">
+          <span>${sigs.length}/${threshold} கையெழுத்துகள்</span><span>${pct}%</span>
+        </div>
+        <div class="sig-bar"><div class="sig-fill" style="width:${pct}%;background:var(--neon4)"></div></div>
+      </div>
+      ${sigs.length>0?`<div style="margin-top:10px">
+        <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">கையெழுத்திட்டவர்கள் (${sigs.length}):</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${sigs.map(r=>`<span style="background:var(--bg4);border:1px solid var(--border);border-radius:20px;padding:2px 10px;font-size:11px;color:var(--neon4)">${r}</span>`).join('')}</div>
+      </div>`:''}
+      ${!item.actioned?`<div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn bsm bd" onclick="mgrActionCivic('recall',${idx},'actioned')">${S.lang==='en'?'Mark as Actioned':'நடவடிக்கை எடுக்கப்பட்டது'}</button>
+        <button class="btn bsm" onclick="mgrActionCivic('recall',${idx},'dismiss')">${S.lang==='en'?'Dismiss':'நிராகரிக்கவும்'}</button>
+      </div>`:`<div class="msg me" style="margin-top:8px">${S.lang==='en'?'Actioned by manager.':'மேலாளரால் நடவடிக்கை எடுக்கப்பட்டது.'}</div>`}
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // REFERENDUMS
+  html+=`<div class="card"><h2 style="color:var(--neon3)">🏛️ வாக்கெடுப்புகள் (${(civic.referendums||[]).length})</h2>`;
+  if(!(civic.referendums||[]).length){html+=`<div style="font-size:13px;color:var(--text3);padding:8px">வாக்கெடுப்புகள் எதுவும் இல்லை.</div>`;}
+  (civic.referendums||[]).forEach((item,idx)=>{
+    const yes=(item.yesVotes||[]).length,no=(item.noVotes||[]).length,total=yes+no;
+    const yesPct=total>0?Math.round(yes/total*100):50;
+    html+=`<div class="civic-item" style="border-color:rgba(245,158,11,0.2)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div class="ci-title">${item.question}</div>
+        <span class="pill pa">${total} வாக்குகள்</span>
+      </div>
+      <div class="ci-meta" style="margin-top:4px">முன்மொழிந்தவர்: <strong>${item.proposerName}</strong> · ${new Date(item.ts).toLocaleDateString('ta-IN')}</div>
+      ${total>0?`<div style="margin-top:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+          <span style="color:var(--neon2)">ஆம்: ${yes} (${yesPct}%)</span>
+          <span style="color:var(--neon4)">இல்லை: ${no} (${100-yesPct}%)</span>
+        </div>
+        <div class="sig-bar"><div class="sig-fill" style="width:${yesPct}%;background:var(--neon2)"></div></div>
+      </div>
+      <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        ${yes>0?`<div><div style="font-size:12px;font-weight:600;color:var(--neon2);margin-bottom:6px">ஆம் வாக்களித்தவர்கள் (${yes}):</div><div style="display:flex;flex-wrap:wrap;gap:5px">${(item.yesVotes||[]).map(r=>`<span style="background:rgba(34,211,160,0.1);border:1px solid rgba(34,211,160,0.3);border-radius:20px;padding:2px 9px;font-size:11px;color:var(--neon2)">${r}</span>`).join('')}</div></div>`:''}
+        ${no>0?`<div><div style="font-size:12px;font-weight:600;color:var(--neon4);margin-bottom:6px">இல்லை வாக்களித்தவர்கள் (${no}):</div><div style="display:flex;flex-wrap:wrap;gap:5px">${(item.noVotes||[]).map(r=>`<span style="background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.3);border-radius:20px;padding:2px 9px;font-size:11px;color:var(--neon4)">${r}</span>`).join('')}</div></div>`:''}
+      </div>`:'<div style="font-size:13px;color:var(--text3);margin-top:8px">இன்னும் வாக்குகள் இல்லை.</div>'}
+    </div>`;
+  });
+  html+=`</div>`;
+  return html;
+}
+
+async function mgrActionCivic(type,idx,action){
+  const civic=await getCivic(S.currentInstId);
+  const arr=type==='initiative'?civic.initiatives:civic.recalls;
+  if(action==='actioned')arr[idx].actioned=true;
+  else if(action==='dismiss')arr.splice(idx,1);
+  await setCivic(S.currentInstId,civic);render();
+}
+
+async function renderMgrNotify(inst){
+  const elecIds=inst.electionIds||[];let elecOptions=`<option value="">— select election —</option>`;
+  for(const eid of elecIds){const e=await getElec(eid);if(e)elecOptions+=`<option value="${eid}"${eid===S.currentElecId?' selected':''}>${e.name}</option>`;}
+  let annHtml='';
+  if(S.currentElecId){const e=await getElec(S.currentElecId);if(e&&(e.announcements||[]).length>0){annHtml=`<div class="card"><h2>Sent</h2>`;[...e.announcements].reverse().forEach(a=>{const shareText=`${a.title}: ${a.body}`;const tsId='sc-'+a.ts;annHtml+=`<div class="nr"><div class="nt">${a.title}</div><div class="nd">${a.body}</div><div style="font-size:11px;color:var(--text3);margin-top:4px">${new Date(a.ts).toLocaleString()}</div></div><div class="share-box" style="margin-bottom:10px"><div class="share-row"><input readonly value="${shareText}" id="${tsId}"/><button class="btn bsm" onclick="copyShare('${tsId}')">${T().copy}</button><button class="btn bsm" onclick="waShare('${encodeURIComponent(shareText)}')">WhatsApp</button></div></div>`;});annHtml+=`</div>`;}}
+  return`<div class="card"><h2>${T().broadcast}</h2>
+    <label>Election</label><select id="ann-elec" onchange="S.currentElecId=this.value;loadMgrTab()">${elecOptions}</select>
+    <label>Type</label><select id="ann-type"><option value="info">Info</option><option value="warn">Reminder</option><option value="success">Announcement</option></select>
+    <label>Title</label><input id="ann-title" placeholder="Voting is now open!"/>
+    <label>Message</label><textarea id="ann-body"></textarea>
+    <div style="margin-top:1rem"><button class="btn bp" onclick="sendAnn()">${T().broadcast}</button></div>
+    <div id="ann-msg"></div></div>${annHtml}`;
+}
+
+/* ── ACTIONS ── */
+async function createInstitution(){
+  const name=el('ne-inst').value.trim(),org=el('ne-org').value.trim(),pin=el('ne-pin').value.trim(),em=el('ne-em').value,msg=el('ce-msg');
+  if(!name||!org){msg.innerHTML=`<div class="msg me" style="margin-top:8px">Fill in all fields.</div>`;return;}
+  if(!/^\d{4}$/.test(pin)){msg.innerHTML=`<div class="msg me" style="margin-top:8px">PIN must be 4 digits.</div>`;return;}
+  const id=genId();await setInst(id,{id,name,organiser:org,pin,enrollMethod:em,approvedRolls:[],memberRolls:[],electionIds:[],createdAt:Date.now()});
+  await addMyInst(id);S.currentInstId=id;S.mgrPin=pin;S.mgrAuthed=true;render();
+}
+function selectVsys(id){el('new-elec-vsys').value=id;Object.keys(VSYSTEMS).forEach(k=>{const c=el('vsys-'+k);if(c)c.classList.toggle('selected',k===id);});}
+async function createElection(){
+  const inst=await getInst(S.currentInstId);const name=el('new-elec-name').value.trim();const vsys=el('new-elec-vsys').value;const msg=el('new-elec-msg');
+  if(!name){msg.innerHTML=`<div class="msg me">Enter election name.</div>`;return;}
+  const eid=genId();await setElec(eid,{id:eid,instId:S.currentInstId,name,votingSystem:vsys,phase:'nominating',candidates:[],votes:[],announcements:[],nomDeadline:'',voteDeadline:'',createdAt:Date.now()});
+  inst.electionIds=inst.electionIds||[];inst.electionIds.push(eid);await setInst(S.currentInstId,inst);await addMyElec(eid);
+  msg.innerHTML=`<div class="msg ms">Election created!</div>`;setTimeout(()=>{S.mgrTab='overview';render();},800);
+}
+async function mgrSetPhase(eid,phase){const e=await getElec(eid);e.phase=phase;await setElec(eid,e);render();}
+function selectElecMgr(eid){S.currentElecId=eid;S.mgrTab='elections';render();}
+async function selectElec(eid,tab){S.currentElecId=eid;await addMyElec(eid);setTab(tab);}
+async function saveDeadlines(){const e=await getElec(S.currentElecId);const nd=el('nd'),vd=el('vd');if(nd)e.nomDeadline=nd.value;if(vd)e.voteDeadline=vd.value;await setElec(S.currentElecId,e);}
+async function saveApprovedRolls(){const inst=await getInst(S.currentInstId);const raw=el('approved-rolls').value;const rolls=raw.split(/[\n,]+/).map(r=>r.trim().toUpperCase()).filter(Boolean);inst.approvedRolls=rolls;await setInst(S.currentInstId,inst);const msg=el('approved-msg');if(msg)msg.innerHTML=`<div class="msg ms">${rolls.length} rolls saved.</div>`;}
+async function approveMember(rollNo){const m=await getMember(S.currentInstId,rollNo);m.status='active';await setMember(S.currentInstId,rollNo,m);render();}
+async function rejectMember(rollNo){const inst=await getInst(S.currentInstId);inst.memberRolls=(inst.memberRolls||[]).filter(r=>r!==rollNo);await setInst(S.currentInstId,inst);try{await window.storage.delete(`mbr:${S.currentInstId}:${rollNo}`,SHARED);}catch(e){}render();}
+async function removeMember(rollNo){await rejectMember(rollNo);}
+async function removeCandidate(cid){const e=await getElec(S.currentElecId);e.candidates=e.candidates.filter(c=>c.id!==cid);await setElec(S.currentElecId,e);render();}
+async function registerCand(){
+  const e=await getElec(S.currentElecId);const profile=await getMyProfile();if(!profile)return;
+  const member=await getMember(profile.instId,profile.rollNo);if(!member)return;
+  const name=el('cn').value.trim(),party=el('cp').value.trim(),mf=el('cm').value.trim();
+  const poster=el('cposter').value.trim(),avIdx=S.selectedAvatar||0,msg=el('nmsg');
+  if(!party||!mf){msg.innerHTML=`<div class="msg me">Fill in all fields.</div>`;return;}
+  if(e.candidates.find(c=>c.rollNo===profile.rollNo)){msg.innerHTML=`<div class="msg me">Already nominated.</div>`;return;}
+  e.candidates.push({id:genId(8),rollNo:profile.rollNo,name,party,manifesto:mf,avatar:AVATARS[avIdx],posterUrl:poster||null});
+  await setElec(S.currentElecId,e);msg.innerHTML=`<div class="msg ms">Nomination submitted!</div>`;setTimeout(()=>render(),800);
+}
+function pickAv(i){S.selectedAvatar=i;const cav=el('cav');if(cav)cav.value=i;AVATARS.forEach((_,j)=>{const b=el('av-'+j);if(b){b.style.borderColor=j===i?'var(--neon)':'var(--border)';b.style.background=j===i?'var(--neon-dim)':'var(--bg3)';}});}
+async function submitVote(){
+  const e=await getElec(S.currentElecId);const profile=await getMyProfile();if(!profile){el('vmsg').innerHTML=`<div class="msg me">Profile not found.</div>`;return;}
+  const member=await getMember(profile.instId,profile.rollNo);const sys=VSYSTEMS[e.votingSystem||'rcv'];const msg=el('vmsg');
+  if(member.votedIn&&member.votedIn.includes(S.currentElecId)){msg.innerHTML=`<div class="msg me">${T().alreadyVoted}</div>`;return;}
+  let vote={ts:Date.now(),rollNo:profile.rollNo};
+  if(sys.id==='fptp'){if(!S.fptpSelected){msg.innerHTML=`<div class="msg me">Select a candidate.</div>`;return;}vote.selected=S.fptpSelected;}
+  else if(sys.id==='approval'){if(!S.approvedIds.size){msg.innerHTML=`<div class="msg me">Approve at least one.</div>`;return;}vote.approved=[...S.approvedIds];}
+  else vote.ranking=[...document.querySelectorAll('#vlist .vs')].map(s=>s.dataset.id);
+  e.votes.push(vote);await setElec(S.currentElecId,e);
+  member.votedIn=member.votedIn||[];member.votedIn.push(S.currentElecId);
+  await setMember(profile.instId,profile.rollNo,member);
+  msg.innerHTML=`<div class="msg ms">${S.lang==='en'?'Vote recorded! Thank you.':'Vaaku potta! Nandri.'}</div>`;
+  S.fptpSelected=null;S.approvedIds=new Set();
+  setTimeout(()=>{S.studentTab='results';render();},1200);
+}
+async function sendAnn(){
+  const eid=el('ann-elec')&&el('ann-elec').value||S.currentElecId;if(!eid){el('ann-msg').innerHTML=`<div class="msg me">Select an election.</div>`;return;}
+  const e=await getElec(eid);const type=el('ann-type').value,title=el('ann-title').value.trim(),body=el('ann-body').value.trim(),msg=el('ann-msg');
+  if(!title||!body){msg.innerHTML=`<div class="msg me">Fill in title and message.</div>`;return;}
+  if(!e.announcements)e.announcements=[];e.announcements.push({type,title,body,ts:Date.now()});
+  await setElec(eid,e);msg.innerHTML=`<div class="msg ms">Broadcast sent!</div>`;setTimeout(()=>render(),800);
+}
+function copyShare(inputId){const inp=el(inputId);if(!inp)return;navigator.clipboard.writeText(inp.value).then(()=>alert('Copied!'));}
+function waShare(text){window.open(`https://wa.me/?text=${text}`,'_blank');}
+
+/* ── POSTER TIMER ── */
+let posterTimer=null;
+function startPosterTimer(total){
+  clearPosterTimer();let remaining=total;const circ=2*Math.PI*16;
+  function tick(){remaining--;const cd=el('poster-countdown'),ring=el('poster-ring'),pbar=el('poster-pbar');if(!cd||!ring||!pbar){clearPosterTimer();return;}cd.textContent=remaining;ring.style.strokeDashoffset=circ*(1-remaining/total);pbar.style.width=((total-remaining)/total*100)+'%';if(remaining<=5)ring.style.stroke='var(--neon4)';if(remaining<=0){clearPosterTimer();autoAdvancePoster();}else posterTimer=setTimeout(tick,1000);}
+  posterTimer=setTimeout(tick,1000);
+}
+function clearPosterTimer(){if(posterTimer){clearTimeout(posterTimer);posterTimer=null;}}
+function autoAdvancePoster(){const dots=[...document.querySelectorAll('.poster-dot')];if(!dots.length)return;S.posterIdx=(S.posterIdx+1)%dots.length;render();}
+function setPoster(i){S.posterIdx=i;render();}
+function nextPoster(len){S.posterIdx=(S.posterIdx+1)%len;render();}
+function prevPoster(len){S.posterIdx=(S.posterIdx-1+len)%len;render();}
+
+/* ── DRAG & DROP ── */
+let dragId=null;
+function ds(e){dragId=e.currentTarget.dataset.id;e.currentTarget.classList.add('dragging');e.dataTransfer.effectAllowed='move';}
+function dov(e){e.preventDefault();e.currentTarget.classList.add('dragover');}
+function dl(e){e.currentTarget.classList.remove('dragover');}
+function dp(e){e.preventDefault();e.currentTarget.classList.remove('dragover');const tId=e.currentTarget.dataset.id;if(dragId===tId)return;const list=el('vlist');const slots=[...list.querySelectorAll('.vs')];const src=slots.find(s=>s.dataset.id===dragId),tgt=slots.find(s=>s.dataset.id===tId);if(!src||!tgt)return;if(slots.indexOf(src)<slots.indexOf(tgt))list.insertBefore(src,tgt.nextSibling);else list.insertBefore(src,tgt);updateRanks();saveVoteOrder();}
+function updateRanks(){[...document.querySelectorAll('#vlist .vs')].forEach((s,i)=>{s.querySelector('.rb').textContent=i+1;s.classList.remove('dragging');});}
+function saveVoteOrder(){sessionStorage.setItem('vo_'+S.currentElecId,JSON.stringify([...document.querySelectorAll('#vlist .vs')].map(s=>s.dataset.id)));}
+
+/* ── ALGORITHMS ── */
+function runRCV(votes,cands){const allIds=[...cands.map(c=>c.id),'nwi'];let active=new Set(allIds);const rounds=[];while(active.size>1){const tally={};active.forEach(id=>tally[id]=0);votes.forEach(v=>{if(!v.ranking)return;for(let cid of v.ranking){if(active.has(cid)){tally[cid]++;break;}}});const tot=Object.values(tally).reduce((a,b)=>a+b,0);const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);if(sorted[0][1]>tot/2){rounds.push({tally:{...tally},eliminated:null});return{winner:sorted[0][0],rounds};}const loser=sorted[sorted.length-1][0];rounds.push({tally:{...tally},eliminated:loser});active.delete(loser);if(active.size===1){const w=[...active][0];rounds.push({tally:{[w]:tot},eliminated:null});return{winner:w,rounds};}}return{winner:[...active][0],rounds};}
+function runCondorcet(votes,cands){const ids=cands.map(c=>c.id);const matrix={};ids.forEach(a=>{matrix[a]={};ids.forEach(b=>{matrix[a][b]=0;});});votes.forEach(v=>{if(!v.ranking)return;for(let i=0;i<v.ranking.length;i++){for(let j=i+1;j<v.ranking.length;j++){const a=v.ranking[i],b=v.ranking[j];if(matrix[a]&&matrix[a][b]!==undefined)matrix[a][b]++;}}});const condorcetWinner=ids.find(ci=>ids.every(cj=>ci===cj||((matrix[ci]&&matrix[ci][cj]||0)>(matrix[cj]&&matrix[cj][ci]||0))));if(condorcetWinner)return{type:'winner',winner:condorcetWinner,matrix};const bordaScores={};ids.forEach(id=>bordaScores[id]=0);votes.forEach(v=>{if(!v.ranking)return;const n=v.ranking.length;v.ranking.forEach((id,idx)=>{if(bordaScores[id]!==undefined)bordaScores[id]+=(n-1-idx);});});const bordaWinner=Object.entries(bordaScores).sort((a,b)=>b[1]-a[1])[0][0];return{type:'cycle',winner:null,bordaWinner,bordaScores,matrix};}
+
+function candCard(c,showPoster=false){return`<div class="cc"><div class="av">${c.avatar}</div><div class="ci"><h3>${c.name}</h3><div class="pty">${c.party}${c.rollNo?` · Roll: ${c.rollNo}`:''}</div><div class="mf">${c.manifesto}</div>${showPoster&&c.posterUrl?`<div style="font-size:11px;margin-top:4px;color:var(--neon2)">Poster: ${c.posterUrl.substring(0,40)}…</div>`:''}</div></div>`;}
+
+(async()=>{render();})();
+</script>
+</body>
+</html>
